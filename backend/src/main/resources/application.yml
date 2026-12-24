@@ -1,0 +1,46 @@
+spring:
+  application:
+    name: krikbuzz-live-backend
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/krikbuzz_live}
+    username: ${DB_USERNAME:}
+    password: ${DB_PASSWORD:}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    open-in-view: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+server:
+  port: ${SERVER_PORT:8080}
+
+app:
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173,http://localhost:4173}
+  jwt:
+    secret: ${JWT_SECRET:}
+    expiration-ms: ${JWT_EXPIRATION_MS:86400000}
+  moderation:
+    gemini:
+      enabled: ${GEMINI_MODERATION_ENABLED:false}
+      api-key: ${GEMINI_API_KEY:}
+      endpoint: ${GEMINI_MODERATION_URL:https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent}
+  ai:
+    gemini:
+      enabled: ${GEMINI_ENABLED:false}
+      api-key: ${GEMINI_API_KEY:}
+      model: ${GEMINI_MODEL:gemini-2.0-flash}
+      base-url: ${GEMINI_BASE_URL:https://generativelanguage.googleapis.com/v1beta/models}
+      timeout-ms: ${GEMINI_TIMEOUT_MS:4000}
+  cricket-provider:
+    cricapi:
+      enabled: ${CRICAPI_ENABLED:false}
+      api-key: ${CRICAPI_API_KEY:}
+      base-url: ${CRICAPI_BASE_URL:https://api.cricapi.com/v1}
+      timeout-ms: ${CRICAPI_TIMEOUT_MS:5000}
+      daily-hit-limit: ${CRICAPI_DAILY_HIT_LIMIT:100}
+      delayed-threshold-seconds: ${CRICAPI_DELAYED_THRESHOLD_SECONDS:180}
+      sync-secret: ${CRICAPI_SYNC_SECRET:}

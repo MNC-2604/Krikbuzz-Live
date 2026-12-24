@@ -1,0 +1,16 @@
+.env
+.env.local
+.env.*.local
+.env.n8n.local
+.neon
+node_modules/
+dist/
+backend/target/
+backend/.mvn/wrapper/maven-wrapper.jar
+tsconfig.tsbuildinfo
+playwright-report/
+test-results/
+*.log
+.vscode/
+*.zip
+.DS_Store

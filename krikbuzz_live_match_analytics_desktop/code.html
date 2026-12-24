@@ -1,0 +1,339 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Krikbuzz Live — Match Analytics</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-surface': '#F5F7FC',
+        'light-surface-secondary': '#FFFFFF',
+        'light-surface-card': '#FFFFFF',
+        'light-surface-elevated': '#F0F4FF',
+        'light-on-surface': '#172033',
+        'light-on-surface-variant': '#5A677D',
+        'light-outline': '#E5EAF3',
+        'light-primary': '#2447E8',
+        'light-on-primary': '#FFFFFF',
+        'light-deep-blue': '#111B3C',
+        'light-on-deep-blue': '#FFFFFF',
+        'light-soft-blue': '#EAF0FF',
+        'light-on-soft-blue': '#2447E8',
+        'light-secondary': '#FF7138',
+        'light-on-secondary': '#172033',
+        'light-soft-orange': '#FFF0E8',
+        'light-on-soft-orange': '#B83B0A',
+        'light-success': '#16A36A',
+        'light-on-success': '#282828',
+        'light-soft-success': '#E6F7F0',
+        'light-on-soft-success': '#0E7A4E',
+        'light-live': '#E11D48',
+        'light-on-live': '#FFFFFF',
+        'light-live-container': '#FFE4E6',
+        'light-on-live-container': '#BE123C',
+        'dark-surface': '#080B14',
+        'dark-surface-secondary': '#0E1422',
+        'dark-surface-card': '#151E30',
+        'dark-surface-elevated': '#1C2940',
+        'dark-on-surface': '#F8FAFC',
+        'dark-on-surface-variant': '#A7B1C2',
+        'dark-outline': '#26334A',
+        'dark-primary': '#4169FF',
+        'dark-on-primary': '#060606',
+        'dark-deep-blue': '#2447E8',
+        'dark-on-deep-blue': '#FFFFFF',
+        'dark-soft-blue': '#17254D',
+        'dark-on-soft-blue': '#93B0FF',
+        'dark-secondary': '#FF7138',
+        'dark-on-secondary': '#080B14',
+        'dark-soft-orange': '#331B12',
+        'dark-on-soft-orange': '#FF9A65',
+        'dark-success': '#20C997',
+        'dark-on-success': '#080B14',
+        'dark-soft-success': '#0D2B22',
+        'dark-on-soft-success': '#20C997',
+        'dark-live': '#FF4757',
+        'dark-on-live': '#080B14',
+        'dark-live-container': '#381219',
+        'dark-on-live-container': '#FF6B78',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-base': '16px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+        'page-margin-mobile': '16px',
+      },
+      fontFamily: {
+        'display': ['"Playfair"', 'sans-serif'],
+        'headline': ['"Playfair"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['34px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.15px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.35px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <script>
+    (function () {
+      var stored = 'system';
+      try { stored = localStorage.getItem('krikbuzz-theme') || 'system'; } catch (e) {}
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.classList.toggle('dark', stored === 'dark' || (stored === 'system' && prefersDark));
+      document.documentElement.setAttribute('data-theme', stored);
+    })();
+  </script>
+  <style>
+    :root {
+      --chart-grid: #E5EAF3; --chart-area: #EAF0FF; --chart-primary: #2447E8; --chart-secondary: #FF7138;
+      --chart-dot-stroke: #FFFFFF; --chart-label: #5A677D; --chart-label-accent: #2447E8; --logo-ball-stroke: #FFFFFF;
+    }
+    html.dark {
+      --chart-grid: #26334A; --chart-area: #17254D; --chart-primary: #4169FF; --chart-secondary: #FF7138;
+      --chart-dot-stroke: #151E30; --chart-label: #A7B1C2; --chart-label-accent: #93B0FF; --logo-ball-stroke: #080B14;
+    }
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body min-h-[1024px] transition-colors duration-state-change ease-state-change" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Top Broadcast Navigation -->
+  <header class="sticky top-0 z-30 bg-light-surface-secondary dark:bg-dark-surface-secondary border-b border-light-outline dark:border-dark-outline">
+    <div class="max-w-[1440px] mx-auto px-page-margin h-[68px] flex items-center justify-between gap-gutter-lg">
+      <div class="flex items-center gap-gutter-xl">
+        <a href="../desktop-dashboard/DesktopDashboard.html" class="flex items-center gap-gutter-sm rounded">
+          <svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <rect width="36" height="36" rx="10" fill="#2447E8"></rect>
+            <path d="M12 10V26M18 9V26M24 10V26" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"></path>
+            <path d="M10.5 10.5H15.5M20.5 10.5H25.5" stroke="#FF7138" stroke-width="2.2" stroke-linecap="round"></path>
+            <circle cx="26" cy="24" r="4.5" fill="#FF7138" style="stroke: var(--logo-ball-stroke);" stroke-width="1.5"></circle>
+          </svg>
+          <div class="flex items-baseline gap-gutter-xs">
+            <span data-design-text-token="headline-md" class="font-title text-headline-md text-light-on-surface dark:text-dark-on-surface tracking-tight">Krikbuzz</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-soft-orange dark:text-dark-on-soft-orange bg-light-soft-orange dark:bg-dark-soft-orange px-gutter-sm py-gutter-xs rounded-full">Live</span>
+          </div>
+        </a>
+
+        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-xs">
+          <a href="../desktop-dashboard/DesktopDashboard.html" class="px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-elevated dark:hover:bg-dark-surface-card font-label text-label-lg">
+            <span data-design-text-token="label-lg">Dashboard</span>
+          </a>
+          <a href="../desktop-live-matches/DesktopLiveMatches.html" class="px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-elevated dark:hover:bg-dark-surface-card font-label text-label-lg">
+            <span data-design-text-token="label-lg">Live Matches</span>
+          </a>
+          <a href="../desktop-match-analytics/DesktopMatchAnalytics.html" class="px-gutter-md py-gutter-sm rounded bg-light-soft-blue dark:bg-dark-soft-blue text-light-on-soft-blue dark:text-dark-on-soft-blue font-label text-label-lg">
+            <span data-design-text-token="label-lg">Match Analytics</span>
+          </a>
+          <a href="../desktop-player-performance/DesktopPlayerPerformance.html" class="px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-elevated dark:hover:bg-dark-surface-card font-label text-label-lg">
+            <span data-design-text-token="label-lg">Players</span>
+          </a>
+          <a href="../desktop-predictions/DesktopPredictions.html" class="px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-elevated dark:hover:bg-dark-surface-card font-label text-label-lg">
+            <span data-design-text-token="label-lg">Predictions</span>
+          </a>
+          <a href="../desktop-leaderboard/DesktopLeaderboard.html" class="px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-elevated dark:hover:bg-dark-surface-card font-label text-label-lg">
+            <span data-design-text-token="label-lg">Leaderboard</span>
+          </a>
+          <a href="../desktop-fan-chat/DesktopFanChat.html" class="px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-elevated dark:hover:bg-dark-surface-card font-label text-label-lg">
+            <span data-design-text-token="label-lg">Fan Chat</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" onclick="window.toggleKrikbuzzTheme()" aria-label="Toggle theme" class="inline-flex items-center justify-center w-10 h-10 rounded bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <span id="quick-theme-icon" class="material-symbols-outlined text-headline-md" aria-hidden="true">dark_mode</span>
+        </button>
+        <a href="../desktop-settings/DesktopSettings.html" aria-label="Settings" class="inline-flex items-center justify-center w-10 h-10 rounded bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">settings</span>
+        </a>
+        <a href="../desktop-ask-ai/DesktopAskAI.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm h-10 px-gutter-base rounded bg-light-secondary dark:bg-dark-secondary text-light-on-secondary dark:text-dark-on-secondary font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span>
+          <span data-design-text-token="label-lg">Ask Krikbuzz AI</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-[1440px] mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-xl">
+    <!-- Match Header -->
+    <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+      <div>
+        <div class="flex items-center gap-gutter-sm">
+          <h1 data-design-text-token="display-md" class="font-headline text-display-md text-light-on-surface dark:text-dark-on-surface">Match Analytics</h1>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase px-gutter-md py-gutter-xs rounded-full bg-light-soft-orange dark:bg-dark-soft-orange text-light-on-soft-orange dark:text-dark-on-soft-orange">IND 194/4 vs AUS 215/6</span>
+        </div>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant mt-gutter-xs">2nd T20I • Wankhede Stadium, Mumbai • Telemetry updated at 18.2 overs</p>
+      </div>
+      <div class="flex items-center gap-gutter-sm">
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-md py-gutter-xs rounded-full bg-light-soft-success dark:bg-dark-soft-success text-light-on-soft-success dark:text-dark-on-soft-success tabular-nums">PROJ 219</span>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-md py-gutter-xs rounded-full bg-light-soft-blue dark:bg-dark-soft-blue text-light-on-soft-blue dark:text-dark-on-soft-blue tabular-nums">PAR 208</span>
+      </div>
+    </div>
+
+    <!-- Top Charts Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+      <!-- Worm Chart (Cumulative Runs) -->
+      <article class="lg:col-span-7 rounded-lg bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+        <header class="flex items-center justify-between">
+          <div>
+            <h2 data-design-text-token="headline-md" class="font-title text-headline-md text-light-on-surface dark:text-dark-on-surface">Cumulative Runs (Worm)</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">India vs Australia innings progression</p>
+          </div>
+          <div class="flex items-center gap-gutter-md">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-soft-blue dark:text-dark-on-soft-blue">● IND</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-soft-orange dark:text-dark-on-soft-orange">● AUS</span>
+          </div>
+        </header>
+
+        <svg viewBox="0 0 560 190" class="w-full h-auto" role="img" aria-label="Worm chart comparing India and Australia cumulative runs">
+          <line x1="30" y1="150" x2="540" y2="150" style="stroke: var(--chart-grid);" stroke-width="1"></line>
+          <line x1="30" y1="100" x2="540" y2="100" style="stroke: var(--chart-grid);" stroke-dasharray="4 4" stroke-width="1"></line>
+          <line x1="30" y1="50" x2="540" y2="50" style="stroke: var(--chart-grid);" stroke-dasharray="4 4" stroke-width="1"></line>
+          <!-- AUS Trajectory (20 overs) -->
+          <path d="M 30 150 L 95 130 L 160 112 L 225 94 L 290 78 L 355 62 L 420 46 L 485 32 L 540 20" fill="none" style="stroke: var(--chart-secondary);" stroke-width="2.5" stroke-dasharray="5 3" stroke-linecap="round"></path>
+          <!-- IND Trajectory (18.2 overs) -->
+          <path d="M 30 150 L 95 124 L 160 105 L 225 92 L 290 72 L 355 56 L 420 42 L 485 30" fill="none" style="stroke: var(--chart-primary);" stroke-width="3" stroke-linecap="round"></path>
+          <circle cx="485" cy="30" r="5" style="fill: var(--chart-primary); stroke: var(--chart-dot-stroke);" stroke-width="2"></circle>
+          <text x="30" y="172" style="fill: var(--chart-label);" font-family="Red Hat Mono" font-size="11">OV 0</text>
+          <text x="155" y="172" style="fill: var(--chart-label);" font-family="Red Hat Mono" font-size="11">OV 6</text>
+          <text x="285" y="172" style="fill: var(--chart-label);" font-family="Red Hat Mono" font-size="11">OV 12</text>
+          <text x="415" y="172" style="fill: var(--chart-label);" font-family="Red Hat Mono" font-size="11">OV 16</text>
+          <text x="515" y="172" style="fill: var(--chart-label-accent);" font-family="Red Hat Mono" font-size="11">20</text>
+        </svg>
+      </article>
+
+      <!-- Manhattan Bar Chart (Last 6 Overs) -->
+      <article class="lg:col-span-5 rounded-lg bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+        <header class="flex items-center justify-between">
+          <div>
+            <h2 data-design-text-token="headline-md" class="font-title text-headline-md text-light-on-surface dark:text-dark-on-surface">Death Overs Surge</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Runs scored per over (Overs 14–19)</p>
+          </div>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-soft-success dark:text-dark-on-soft-success bg-light-soft-success dark:bg-dark-soft-success px-gutter-sm py-gutter-xs rounded-full tabular-nums">12.8 RPO</span>
+        </header>
+
+        <svg viewBox="0 0 380 180" class="w-full h-auto" role="img" aria-label="Runs per over bar chart for overs 14 to 19">
+          <line x1="20" y1="145" x2="360" y2="145" style="stroke: var(--chart-grid);" stroke-width="1"></line>
+          <rect x="35" y="90" width="32" height="55" rx="4" style="fill: var(--chart-primary);"></rect>
+          <rect x="90" y="72" width="32" height="73" rx="4" style="fill: var(--chart-primary);"></rect>
+          <rect x="145" y="102" width="32" height="43" rx="4" style="fill: var(--chart-secondary);"></rect>
+          <rect x="200" y="45" width="32" height="100" rx="4" style="fill: var(--chart-primary);"></rect>
+          <rect x="255" y="60" width="32" height="85" rx="4" style="fill: var(--chart-primary);"></rect>
+          <rect x="310" y="78" width="32" height="67" rx="4" style="fill: var(--chart-secondary);"></rect>
+          <text x="43" y="164" style="fill: var(--chart-label);" font-family="Red Hat Mono" font-size="11">14</text>
+          <text x="98" y="164" style="fill: var(--chart-label);" font-family="Red Hat Mono" font-size="11">15</text>
+          <text x="153" y="164" style="fill: var(--chart-label);" font-family="Red Hat Mono" font-size="11">16</text>
+          <text x="208" y="164" style="fill: var(--chart-label);" font-family="Red Hat Mono" font-size="11">17</text>
+          <text x="263" y="164" style="fill: var(--chart-label);" font-family="Red Hat Mono" font-size="11">18</text>
+          <text x="316" y="164" style="fill: var(--chart-label-accent);" font-family="Red Hat Mono" font-size="11">19*</text>
+        </svg>
+      </article>
+    </div>
+
+    <!-- Key Telemetry Cards + Bowling Spell Table -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter-md">
+      <div class="rounded-lg bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline p-gutter-base flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase">Boundary %</span>
+        <span data-design-text-token="headline-lg" class="font-title text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">69.1%</span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-soft-success dark:text-dark-on-soft-success">134 of 194 runs in 4s/6s</span>
+      </div>
+      <div class="rounded-lg bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline p-gutter-base flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase">Dot Ball %</span>
+        <span data-design-text-token="headline-lg" class="font-title text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">26.4%</span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">29 dots in 110 balls</span>
+      </div>
+      <div class="rounded-lg bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline p-gutter-base flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase">Control %</span>
+        <span data-design-text-token="headline-lg" class="font-title text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">81.8%</span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-soft-blue dark:text-dark-on-soft-blue">+9.2% vs series avg</span>
+      </div>
+      <div class="rounded-lg bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline p-gutter-base flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase">Yorker Accuracy</span>
+        <span data-design-text-token="headline-lg" class="font-title text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">41.0%</span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-soft-orange dark:text-dark-on-soft-orange">AUS pace in death overs</span>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var STORAGE_KEY = 'krikbuzz-theme';
+      var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+      function apply(pref) {
+        var isDark = pref === 'dark' || (pref === 'system' && mq && mq.matches);
+        document.documentElement.classList.toggle('dark', isDark);
+        var icon = document.getElementById('quick-theme-icon');
+        if (icon) icon.textContent = isDark ? 'light_mode' : 'dark_mode';
+      }
+      window.toggleKrikbuzzTheme = function () {
+        var next = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
+        try { localStorage.setItem(STORAGE_KEY, next); } catch (e) {}
+        apply(next);
+      };
+      if (mq && mq.addEventListener) mq.addEventListener('change', function () {
+        try { if ((localStorage.getItem(STORAGE_KEY) || 'system') === 'system') apply('system'); } catch (e) {}
+      });
+      window.addEventListener('storage', function (e) { if (e.key === STORAGE_KEY) apply(e.newValue || 'system'); });
+      try { apply(localStorage.getItem(STORAGE_KEY) || 'system'); } catch (e) { apply('system'); }
+    })();
+  </script>
+
+
+</body></html>

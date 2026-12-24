@@ -1,0 +1,57 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --chart-grid: #E5EAF3;
+  --chart-area: #EAF0FF;
+  --chart-primary: #2447E8;
+  --chart-secondary: #FF7138;
+  --chart-dot-stroke: #FFFFFF;
+  --chart-label: #5A677D;
+  --chart-label-accent: #2447E8;
+  --logo-ball-stroke: #FFFFFF;
+}
+
+html.dark {
+  --chart-grid: #26334A;
+  --chart-area: #17254D;
+  --chart-primary: #4169FF;
+  --chart-secondary: #FF7138;
+  --chart-dot-stroke: #151E30;
+  --chart-label: #A7B1C2;
+  --chart-label-accent: #93B0FF;
+  --logo-ball-stroke: #080B14;
+}
+
+.material-symbols-outlined,
+.material-symbols-rounded,
+.material-symbols-sharp,
+.material-icons {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hide scrollbars on horizontal carousels while keeping scrollability */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

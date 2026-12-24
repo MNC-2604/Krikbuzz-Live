@@ -1,0 +1,518 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Krikbuzz Live — Player Performance</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-surface': '#F5F7FC',
+        'light-surface-secondary': '#FFFFFF',
+        'light-surface-card': '#FFFFFF',
+        'light-surface-elevated': '#F0F4FF',
+        'light-on-surface': '#172033',
+        'light-on-surface-variant': '#5A677D',
+        'light-outline': '#E5EAF3',
+        'light-primary': '#2447E8',
+        'light-on-primary': '#FFFFFF',
+        'light-deep-blue': '#111B3C',
+        'light-on-deep-blue': '#FFFFFF',
+        'light-soft-blue': '#EAF0FF',
+        'light-on-soft-blue': '#2447E8',
+        'light-secondary': '#FF7138',
+        'light-on-secondary': '#172033',
+        'light-soft-orange': '#FFF0E8',
+        'light-on-soft-orange': '#B83B0A',
+        'light-success': '#16A36A',
+        'light-on-success': '#282828',
+        'light-soft-success': '#E6F7F0',
+        'light-on-soft-success': '#0E7A4E',
+        'light-live': '#E11D48',
+        'light-on-live': '#FFFFFF',
+        'light-live-container': '#FFE4E6',
+        'light-on-live-container': '#BE123C',
+        'dark-surface': '#080B14',
+        'dark-surface-secondary': '#0E1422',
+        'dark-surface-card': '#151E30',
+        'dark-surface-elevated': '#1C2940',
+        'dark-on-surface': '#F8FAFC',
+        'dark-on-surface-variant': '#A7B1C2',
+        'dark-outline': '#26334A',
+        'dark-primary': '#4169FF',
+        'dark-on-primary': '#060606',
+        'dark-deep-blue': '#2447E8',
+        'dark-on-deep-blue': '#FFFFFF',
+        'dark-soft-blue': '#17254D',
+        'dark-on-soft-blue': '#93B0FF',
+        'dark-secondary': '#FF7138',
+        'dark-on-secondary': '#080B14',
+        'dark-soft-orange': '#331B12',
+        'dark-on-soft-orange': '#FF9A65',
+        'dark-success': '#20C997',
+        'dark-on-success': '#080B14',
+        'dark-soft-success': '#0D2B22',
+        'dark-on-soft-success': '#20C997',
+        'dark-live': '#FF4757',
+        'dark-on-live': '#080B14',
+        'dark-live-container': '#381219',
+        'dark-on-live-container': '#FF6B78',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-base': '16px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+        'page-margin-mobile': '16px',
+      },
+      fontFamily: {
+        'display': ['"Playfair"', 'sans-serif'],
+        'headline': ['"Playfair"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['34px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.15px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.35px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <script>
+    (function () {
+      var stored = 'system';
+      try { stored = localStorage.getItem('krikbuzz-theme') || 'system'; } catch (e) {}
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.classList.toggle('dark', stored === 'dark' || (stored === 'system' && prefersDark));
+      document.documentElement.setAttribute('data-theme', stored);
+    })();
+  </script>
+  <style>
+    :root {
+      --logo-ball-stroke: #FFFFFF;
+      --chart-grid: #E5EAF3;
+      --chart-primary: #2447E8;
+      --chart-secondary: #FF7138;
+      --chart-area: rgba(36, 71, 232, 0.12);
+      --chart-label: #5A677D;
+    }
+    html.dark {
+      --logo-ball-stroke: #080B14;
+      --chart-grid: #26334A;
+      --chart-primary: #4169FF;
+      --chart-secondary: #FF7138;
+      --chart-area: rgba(65, 105, 255, 0.18);
+      --chart-label: #A7B1C2;
+    }
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body min-h-[1024px] transition-colors duration-state-change ease-state-change" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Top Broadcast Navigation -->
+  <header class="sticky top-0 z-30 bg-light-surface-secondary dark:bg-dark-surface-secondary border-b border-light-outline dark:border-dark-outline">
+    <div class="max-w-[1440px] mx-auto px-page-margin h-[68px] flex items-center justify-between gap-gutter-lg">
+      <div class="flex items-center gap-gutter-xl">
+        <a href="../desktop-dashboard/DesktopDashboard.html" class="flex items-center gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary rounded">
+          <svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <rect width="36" height="36" rx="10" fill="#2447E8"></rect>
+            <path d="M12 10V26M18 9V26M24 10V26" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"></path>
+            <path d="M10.5 10.5H15.5M20.5 10.5H25.5" stroke="#FF7138" stroke-width="2.2" stroke-linecap="round"></path>
+            <circle cx="26" cy="24" r="4.5" fill="#FF7138" style="stroke: var(--logo-ball-stroke);" stroke-width="1.5"></circle>
+          </svg>
+          <div class="flex items-baseline gap-gutter-xs">
+            <span data-design-text-token="headline-md" class="font-title text-headline-md text-light-on-surface dark:text-dark-on-surface tracking-tight">Krikbuzz</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-soft-orange dark:text-dark-on-soft-orange bg-light-soft-orange dark:bg-dark-soft-orange px-gutter-sm py-gutter-xs rounded-full">Live</span>
+          </div>
+        </a>
+
+        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-xs">
+          <a href="../desktop-dashboard/DesktopDashboard.html" class="px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-elevated dark:hover:bg-dark-surface-card font-label text-label-lg transition-colors">
+            <span data-design-text-token="label-lg">Dashboard</span>
+          </a>
+          <a href="../desktop-live-matches/DesktopLiveMatches.html" class="px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-elevated dark:hover:bg-dark-surface-card font-label text-label-lg transition-colors">
+            <span data-design-text-token="label-lg">Live Matches</span>
+          </a>
+          <a href="../desktop-match-analytics/DesktopMatchAnalytics.html" class="px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-elevated dark:hover:bg-dark-surface-card font-label text-label-lg transition-colors">
+            <span data-design-text-token="label-lg">Match Analytics</span>
+          </a>
+          <a href="../desktop-player-performance/DesktopPlayerPerformance.html" class="px-gutter-md py-gutter-sm rounded bg-light-soft-blue dark:bg-dark-soft-blue text-light-on-soft-blue dark:text-dark-on-soft-blue font-label text-label-lg">
+            <span data-design-text-token="label-lg">Players</span>
+          </a>
+          <a href="../desktop-predictions/DesktopPredictions.html" class="px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-elevated dark:hover:bg-dark-surface-card font-label text-label-lg transition-colors">
+            <span data-design-text-token="label-lg">Predictions</span>
+          </a>
+          <a href="../desktop-leaderboard/DesktopLeaderboard.html" class="px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-elevated dark:hover:bg-dark-surface-card font-label text-label-lg transition-colors">
+            <span data-design-text-token="label-lg">Leaderboard</span>
+          </a>
+          <a href="../desktop-fan-chat/DesktopFanChat.html" class="px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-elevated dark:hover:bg-dark-surface-card font-label text-label-lg transition-colors">
+            <span data-design-text-token="label-lg">Fan Chat</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <div id="player-search-wrap" class="hidden items-center gap-gutter-xs bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline rounded px-gutter-sm h-10">
+          <span class="material-symbols-outlined text-title-md text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">search</span>
+          <input id="player-search-input" type="search" placeholder="Filter performers..." aria-label="Filter performers" class="bg-transparent border-none focus:ring-0 p-0 text-body-sm text-light-on-surface dark:text-dark-on-surface w-40">
+        </div>
+        <button id="player-search-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Search players" class="inline-flex items-center justify-center w-10 h-10 rounded bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">search</span>
+        </button>
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" onclick="window.toggleKrikbuzzTheme()" aria-label="Toggle theme" class="inline-flex items-center justify-center w-10 h-10 rounded bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-soft-blue dark:hover:text-dark-on-soft-blue">
+          <span id="quick-theme-icon" class="material-symbols-outlined text-headline-md" aria-hidden="true">dark_mode</span>
+        </button>
+        <a href="../desktop-settings/DesktopSettings.html" aria-label="Settings" class="inline-flex items-center justify-center w-10 h-10 rounded bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">settings</span>
+        </a>
+        <a href="../desktop-ask-ai/DesktopAskAI.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm h-10 px-gutter-base rounded bg-light-secondary dark:bg-dark-secondary text-light-on-secondary dark:text-dark-on-secondary font-label text-label-lg hover:opacity-90">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span>
+          <span data-design-text-token="label-lg">Ask Krikbuzz AI</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-[1440px] mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-xl">
+    <!-- Page Header + Format Selector -->
+    <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+      <div>
+        <h1 data-design-text-token="display-md" class="font-headline text-display-md text-light-on-surface dark:text-dark-on-surface">Player Performance</h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant mt-gutter-xs">Live form tracker, career splits, wagon wheel zones, and matchup telemetry.</p>
+      </div>
+
+      <div class="inline-flex items-center gap-gutter-xs p-gutter-xs rounded-md bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline" role="tablist" aria-label="Format filter">
+        <button type="button" role="tab" data-format="T20I" aria-selected="true" class="px-gutter-md py-gutter-sm rounded bg-light-primary dark:bg-dark-deep-blue text-light-on-primary dark:text-dark-on-deep-blue font-label text-label-lg">
+          <span data-design-text-token="label-lg">T20I</span>
+        </button>
+        <button type="button" role="tab" data-format="ODI" aria-selected="false" class="px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg">
+          <span data-design-text-token="label-lg">ODI</span>
+        </button>
+        <button type="button" role="tab" data-format="Test" aria-selected="false" class="px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg">
+          <span data-design-text-token="label-lg">Test</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Spotlight Player Hero Card -->
+    <section aria-label="Featured player telemetry" class="rounded-lg bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline p-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+      <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <div class="w-16 h-16 rounded-xl bg-light-primary dark:bg-dark-deep-blue text-light-on-primary dark:text-dark-on-deep-blue flex items-center justify-center font-headline text-headline-lg shrink-0">VK</div>
+          <div>
+            <div class="flex items-center gap-gutter-sm">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase px-gutter-sm py-gutter-xs rounded-full bg-light-live-container dark:bg-dark-live-container text-light-on-live-container dark:text-dark-on-live-container">Batting Live</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">IND • #18</span>
+            </div>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface mt-gutter-xs">Virat Kohli</h2>
+            <p id="player-rank-sub" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Right-hand Bat • ICC T20I Rank #4</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-gutter-sm pt-gutter-sm border-t border-light-outline dark:border-dark-outline tabular-nums">
+          <div class="rounded bg-light-surface dark:bg-dark-surface p-gutter-md">
+            <span id="stat-1-label" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant block">Today</span>
+            <span id="stat-1-val" data-design-text-token="headline-md" class="font-title text-headline-md text-light-on-surface dark:text-dark-on-surface">82* (48)</span>
+          </div>
+          <div class="rounded bg-light-surface dark:bg-dark-surface p-gutter-md">
+            <span id="stat-2-label" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant block">Strike Rate</span>
+            <span id="stat-2-val" data-design-text-token="headline-md" class="font-title text-headline-md text-light-on-soft-success dark:text-dark-on-soft-success">170.8</span>
+          </div>
+          <div class="rounded bg-light-surface dark:bg-dark-surface p-gutter-md">
+            <span id="stat-3-label" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant block">Boundaries</span>
+            <span id="stat-3-val" data-design-text-token="headline-md" class="font-title text-headline-md text-light-on-soft-orange dark:text-dark-on-soft-orange">7×4 · 4×6</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent 8 Innings Trend SVG -->
+      <div class="lg:col-span-7 flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <span id="trend-title" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Last 8 T20I Innings (Runs &amp; Strike Rate)</span>
+          <span id="trend-avg" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-soft-blue dark:text-dark-on-soft-blue">Avg 61.4</span>
+        </div>
+        <div class="rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline p-gutter-md">
+          <svg viewBox="0 0 600 170" class="w-full h-40" role="img" aria-label="Last 8 innings run trend">
+            <line x1="36" y1="30" x2="580" y2="30" style="stroke: var(--chart-grid);" stroke-dasharray="4 4"></line>
+            <line x1="36" y1="80" x2="580" y2="80" style="stroke: var(--chart-grid);" stroke-dasharray="4 4"></line>
+            <line x1="36" y1="130" x2="580" y2="130" style="stroke: var(--chart-grid);"></line>
+            <text x="6" y="34" font-size="11" style="fill: var(--chart-label);" font-family="Red Hat Mono">100</text>
+            <text x="12" y="84" font-size="11" style="fill: var(--chart-label);" font-family="Red Hat Mono">50</text>
+            <text x="18" y="134" font-size="11" style="fill: var(--chart-label);" font-family="Red Hat Mono">0</text>
+            <polygon points="60,84 130,52 200,104 270,38 340,66 410,92 480,44 550,36 550,130 60,130" style="fill: var(--chart-area);"></polygon>
+            <polyline fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="stroke: var(--chart-primary);" points="60,84 130,52 200,104 270,38 340,66 410,92 480,44 550,36"></polyline>
+            <circle cx="60" cy="84" r="4.5" style="fill: var(--chart-primary);"></circle>
+            <circle cx="130" cy="52" r="4.5" style="fill: var(--chart-primary);"></circle>
+            <circle cx="200" cy="104" r="4.5" style="fill: var(--chart-primary);"></circle>
+            <circle cx="270" cy="38" r="4.5" style="fill: var(--chart-primary);"></circle>
+            <circle cx="340" cy="66" r="4.5" style="fill: var(--chart-primary);"></circle>
+            <circle cx="410" cy="92" r="4.5" style="fill: var(--chart-primary);"></circle>
+            <circle cx="480" cy="44" r="4.5" style="fill: var(--chart-primary);"></circle>
+            <circle cx="550" cy="36" r="6" style="fill: var(--chart-secondary);"></circle>
+            <text x="54" y="152" font-size="11" style="fill: var(--chart-label);" font-family="Red Hat Mono">46</text>
+            <text x="124" y="152" font-size="11" style="fill: var(--chart-label);" font-family="Red Hat Mono">78</text>
+            <text x="194" y="152" font-size="11" style="fill: var(--chart-label);" font-family="Red Hat Mono">26</text>
+            <text x="264" y="152" font-size="11" style="fill: var(--chart-label);" font-family="Red Hat Mono">92</text>
+            <text x="334" y="152" font-size="11" style="fill: var(--chart-label);" font-family="Red Hat Mono">64</text>
+            <text x="404" y="152" font-size="11" style="fill: var(--chart-label);" font-family="Red Hat Mono">38</text>
+            <text x="474" y="152" font-size="11" style="fill: var(--chart-label);" font-family="Red Hat Mono">86</text>
+            <text x="540" y="152" font-size="11" style="fill: var(--chart-secondary);" font-family="Red Hat Mono">82*</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2-Column Splits & Comparison -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+      <!-- Left: Career & Phase Splits Table -->
+      <section aria-label="Phase batting splits" class="lg:col-span-7 rounded-lg bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h3 data-design-text-token="headline-md" class="font-title text-headline-md text-light-on-surface dark:text-dark-on-surface">Phase-by-Phase Efficiency</h3>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-light-soft-blue dark:bg-dark-soft-blue text-light-on-soft-blue dark:text-dark-on-soft-blue">2025–2026 Season</span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse tabular-nums">
+            <thead>
+              <tr class="border-b border-light-outline dark:border-dark-outline text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                <th class="py-gutter-sm font-label text-label-sm uppercase">Phase</th>
+                <th class="py-gutter-sm font-label text-label-sm uppercase text-right">Runs</th>
+                <th class="py-gutter-sm font-label text-label-sm uppercase text-right">Balls</th>
+                <th class="py-gutter-sm font-label text-label-sm uppercase text-right">SR</th>
+                <th class="py-gutter-sm font-label text-label-sm uppercase text-right">Dot %</th>
+              </tr>
+            </thead>
+            <tbody id="phase-splits-body" class="divide-y divide-light-outline dark:divide-dark-outline">
+              <tr>
+                <td class="py-gutter-md font-title text-title-md">Powerplay (1–6)</td>
+                <td class="py-gutter-md text-right font-mono text-mono-sm">248</td>
+                <td class="py-gutter-md text-right font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">168</td>
+                <td class="py-gutter-md text-right font-mono text-mono-sm text-light-on-soft-blue dark:text-dark-on-soft-blue">147.6</td>
+                <td class="py-gutter-md text-right font-mono text-mono-sm">29.1%</td>
+              </tr>
+              <tr>
+                <td class="py-gutter-md font-title text-title-md">Middle Overs (7–15)</td>
+                <td class="py-gutter-md text-right font-mono text-mono-sm">412</td>
+                <td class="py-gutter-md text-right font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">274</td>
+                <td class="py-gutter-md text-right font-mono text-mono-sm text-light-on-soft-blue dark:text-dark-on-soft-blue">150.3</td>
+                <td class="py-gutter-md text-right font-mono text-mono-sm">21.4%</td>
+              </tr>
+              <tr>
+                <td class="py-gutter-md font-title text-title-md">Death Overs (16–20)</td>
+                <td class="py-gutter-md text-right font-mono text-mono-sm">294</td>
+                <td class="py-gutter-md text-right font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">142</td>
+                <td class="py-gutter-md text-right font-mono text-mono-sm text-light-on-soft-orange dark:text-dark-on-soft-orange">207.0</td>
+                <td class="py-gutter-md text-right font-mono text-mono-sm">14.8%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Right: Top Match Performers -->
+      <section aria-label="Top match performers" class="lg:col-span-5 rounded-lg bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h3 data-design-text-token="headline-md" class="font-title text-headline-md text-light-on-surface dark:text-dark-on-surface">Top Performers Today</h3>
+          <a href="../desktop-leaderboard/DesktopLeaderboard.html" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-soft-blue dark:text-dark-on-soft-blue hover:underline">Full Rankings →</a>
+        </div>
+
+        <div id="performers-list" class="flex flex-col gap-gutter-sm tabular-nums">
+          <div data-performer-card class="rounded bg-light-surface dark:bg-dark-surface p-gutter-md flex items-center justify-between">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-9 h-9 rounded bg-light-primary dark:bg-dark-deep-blue text-light-on-primary dark:text-dark-on-deep-blue font-label text-label-sm flex items-center justify-center">SKY</span>
+              <div>
+                <span data-design-text-token="title-md" class="font-title text-title-md block">Suryakumar Yadav</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">IND • 54 (24)</span>
+              </div>
+            </div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-soft-success dark:text-dark-on-soft-success">SR 225.0</span>
+          </div>
+
+          <div data-performer-card class="rounded bg-light-surface dark:bg-dark-surface p-gutter-md flex items-center justify-between">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-9 h-9 rounded bg-light-secondary dark:bg-dark-secondary text-light-on-secondary dark:text-dark-on-secondary font-label text-label-sm flex items-center justify-center">JB</span>
+              <div>
+                <span data-design-text-token="title-md" class="font-title text-title-md block">Jasprit Bumrah</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">IND • 3/26 (4.0)</span>
+              </div>
+            </div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-soft-blue dark:text-dark-on-soft-blue">Econ 6.50</span>
+          </div>
+
+          <div data-performer-card class="rounded bg-light-surface dark:bg-dark-surface p-gutter-md flex items-center justify-between">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-9 h-9 rounded bg-light-surface-elevated dark:bg-dark-surface-elevated border border-light-outline dark:border-dark-outline font-label text-label-sm flex items-center justify-center">TH</span>
+              <div>
+                <span data-design-text-token="title-md" class="font-title text-title-md block">Travis Head</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">AUS • 68 (31)</span>
+              </div>
+            </div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-soft-orange dark:text-dark-on-soft-orange">SR 219.3</span>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var STORAGE_KEY = 'krikbuzz-theme';
+      var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+      function apply(pref) {
+        var isDark = pref === 'dark' || (pref === 'system' && mq && mq.matches);
+        document.documentElement.classList.toggle('dark', isDark);
+        var icon = document.getElementById('quick-theme-icon');
+        if (icon) icon.textContent = isDark ? 'light_mode' : 'dark_mode';
+      }
+      window.toggleKrikbuzzTheme = function () {
+        var next = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
+        try { localStorage.setItem(STORAGE_KEY, next); } catch (e) {}
+        apply(next);
+      };
+      if (mq && mq.addEventListener) mq.addEventListener('change', function () {
+        try { if ((localStorage.getItem(STORAGE_KEY) || 'system') === 'system') apply('system'); } catch (e) {}
+      });
+      window.addEventListener('storage', function (e) { if (e.key === STORAGE_KEY) apply(e.newValue || 'system'); });
+      try { apply(localStorage.getItem(STORAGE_KEY) || 'system'); } catch (e) { apply('system'); }
+      var formatData = {
+        T20I: {
+          rank: 'Right-hand Bat • ICC T20I Rank #4',
+          s1l: 'Today', s1v: '82* (48)',
+          s2l: 'Strike Rate', s2v: '170.8',
+          s3l: 'Boundaries', s3v: '7×4 · 4×6',
+          trend: 'Last 8 T20I Innings (Runs & Strike Rate)', avg: 'Avg 61.4',
+          phases: [
+            ['Powerplay (1–6)', '248', '168', '147.6', '29.1%'],
+            ['Middle Overs (7–15)', '412', '274', '150.3', '21.4%'],
+            ['Death Overs (16–20)', '294', '142', '207.0', '14.8%']
+          ]
+        },
+        ODI: {
+          rank: 'Right-hand Bat • ICC ODI Rank #2',
+          s1l: 'Career Runs', s1v: '13,906',
+          s2l: 'Average', s2v: '58.18',
+          s3l: '100s · 50s', s3v: '50 · 72',
+          trend: 'Last 8 ODI Innings (Runs & Strike Rate)', avg: 'Avg 74.2',
+          phases: [
+            ['Powerplay (1–10)', '614', '664', '92.4', '44.2%'],
+            ['Middle Overs (11–40)', '1,420', '1,467', '96.8', '31.8%'],
+            ['Death Overs (41–50)', '580', '431', '134.5', '18.5%']
+          ]
+        },
+        Test: {
+          rank: 'Right-hand Bat • ICC Test Rank #7',
+          s1l: 'Career Runs', s1v: '9,166',
+          s2l: 'Average', s2v: '47.49',
+          s3l: '100s · 50s', s3v: '30 · 31',
+          trend: 'Last 8 Test Innings (Runs & Control %)', avg: 'Avg 49.8',
+          phases: [
+            ['New Ball (1–30)', '486', '912', '53.3', '68.4%'],
+            ['Old Ball (31–80)', '794', '1,280', '62.0', '54.1%'],
+            ['2nd New Ball (81+)', '312', '540', '57.8', '61.0%']
+          ]
+        }
+      };
+      document.querySelectorAll('[role="tab"]').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          document.querySelectorAll('[role="tab"]').forEach(function (t) {
+            var active = t === tab;
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+            t.className = active
+              ? 'px-gutter-md py-gutter-sm rounded bg-light-primary dark:bg-dark-deep-blue text-light-on-primary dark:text-dark-on-deep-blue font-label text-label-lg'
+              : 'px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg';
+          });
+          var d = formatData[tab.getAttribute('data-format')];
+          if (!d) return;
+          document.getElementById('player-rank-sub').textContent = d.rank;
+          document.getElementById('stat-1-label').textContent = d.s1l;
+          document.getElementById('stat-1-val').textContent = d.s1v;
+          document.getElementById('stat-2-label').textContent = d.s2l;
+          document.getElementById('stat-2-val').textContent = d.s2v;
+          document.getElementById('stat-3-label').textContent = d.s3l;
+          document.getElementById('stat-3-val').textContent = d.s3v;
+          document.getElementById('trend-title').textContent = d.trend;
+          document.getElementById('trend-avg').textContent = d.avg;
+          var rows = document.querySelectorAll('#phase-splits-body tr');
+          d.phases.forEach(function (p, i) {
+            if (!rows[i]) return;
+            var cells = rows[i].querySelectorAll('td');
+            for (var c = 0; c < 5; c++) { if (cells[c]) cells[c].textContent = p[c]; }
+          });
+        });
+      });
+      var searchBtn = document.getElementById('player-search-btn');
+      var searchWrap = document.getElementById('player-search-wrap');
+      var searchInput = document.getElementById('player-search-input');
+      if (searchBtn && searchWrap) {
+        searchBtn.addEventListener('click', function () {
+          searchWrap.classList.toggle('hidden');
+          searchWrap.classList.toggle('flex');
+          if (!searchWrap.classList.contains('hidden') && searchInput) searchInput.focus();
+        });
+      }
+      if (searchInput) {
+        searchInput.addEventListener('input', function () {
+          var q = searchInput.value.trim().toLowerCase();
+          document.querySelectorAll('[data-performer-card]').forEach(function (card) {
+            card.classList.toggle('hidden', q !== '' && card.textContent.toLowerCase().indexOf(q) === -1);
+          });
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

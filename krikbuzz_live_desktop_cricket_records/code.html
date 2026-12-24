@@ -1,0 +1,358 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Krikbuzz Live — Cricket Records Centre</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-surface': '#F5F7FC',
+        'light-surface-secondary': '#FFFFFF',
+        'light-surface-card': '#FFFFFF',
+        'light-surface-elevated': '#F0F4FF',
+        'light-on-surface': '#172033',
+        'light-on-surface-variant': '#5A677D',
+        'light-outline': '#E5EAF3',
+        'light-primary': '#2447E8',
+        'light-on-primary': '#FFFFFF',
+        'light-deep-blue': '#111B3C',
+        'light-on-deep-blue': '#FFFFFF',
+        'light-soft-blue': '#EAF0FF',
+        'light-on-soft-blue': '#2447E8',
+        'light-secondary': '#FF7138',
+        'light-on-secondary': '#172033',
+        'light-soft-orange': '#FFF0E8',
+        'light-on-soft-orange': '#B83B0A',
+        'light-success': '#16A36A',
+        'light-on-success': '#282828',
+        'light-soft-success': '#E6F7F0',
+        'light-on-soft-success': '#0E7A4E',
+        'light-live': '#E11D48',
+        'light-on-live': '#FFFFFF',
+        'light-live-container': '#FFE4E6',
+        'light-on-live-container': '#BE123C',
+        'dark-surface': '#080B14',
+        'dark-surface-secondary': '#0E1422',
+        'dark-surface-card': '#151E30',
+        'dark-surface-elevated': '#1C2940',
+        'dark-on-surface': '#F8FAFC',
+        'dark-on-surface-variant': '#A7B1C2',
+        'dark-outline': '#26334A',
+        'dark-primary': '#4169FF',
+        'dark-on-primary': '#060606',
+        'dark-deep-blue': '#2447E8',
+        'dark-on-deep-blue': '#FFFFFF',
+        'dark-soft-blue': '#17254D',
+        'dark-on-soft-blue': '#93B0FF',
+        'dark-secondary': '#FF7138',
+        'dark-on-secondary': '#080B14',
+        'dark-soft-orange': '#331B12',
+        'dark-on-soft-orange': '#FF9A65',
+        'dark-success': '#20C997',
+        'dark-on-success': '#080B14',
+        'dark-soft-success': '#0D2B22',
+        'dark-on-soft-success': '#20C997',
+        'dark-live': '#FF4757',
+        'dark-on-live': '#080B14',
+        'dark-live-container': '#381219',
+        'dark-on-live-container': '#FF6B78',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-base': '16px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+        'page-margin-mobile': '16px',
+      },
+      fontFamily: {
+        'display': ['"Playfair"', 'sans-serif'],
+        'headline': ['"Playfair"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['34px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.15px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.35px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <script>
+    (function () {
+      var stored = 'system';
+      try { stored = localStorage.getItem('krikbuzz-theme') || 'system'; } catch (e) {}
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.classList.toggle('dark', stored === 'dark' || (stored === 'system' && prefersDark));
+      document.documentElement.setAttribute('data-theme', stored);
+    })();
+  </script>
+  <style>
+    :root { --logo-ball-stroke: #FFFFFF; }
+    html.dark { --logo-ball-stroke: #080B14; }
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body min-h-[1024px] transition-colors duration-state-change ease-state-change" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <header class="sticky top-0 z-30 bg-light-surface-secondary dark:bg-dark-surface-secondary border-b border-light-outline dark:border-dark-outline">
+    <div class="max-w-[1440px] mx-auto px-page-margin h-[68px] flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-lg">
+        <a href="../desktop-dashboard/DesktopDashboard.html" class="flex items-center gap-gutter-sm">
+          <svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <rect width="36" height="36" rx="10" fill="#2447E8"></rect>
+            <path d="M12 10V26M18 9V26M24 10V26" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"></path>
+            <path d="M10.5 10.5H15.5M20.5 10.5H25.5" stroke="#FF7138" stroke-width="2.2" stroke-linecap="round"></path>
+            <circle cx="26" cy="24" r="4.5" fill="#FF7138" style="stroke: var(--logo-ball-stroke);" stroke-width="1.5"></circle>
+          </svg>
+          <div class="flex items-baseline gap-gutter-xs">
+            <span data-design-text-token="headline-md" class="font-title text-headline-md tracking-tight">Krikbuzz</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-soft-orange dark:text-dark-on-soft-orange bg-light-soft-orange dark:bg-dark-soft-orange px-gutter-sm py-gutter-xs rounded-full">Live</span>
+          </div>
+        </a>
+
+        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-xs">
+          <a href="../desktop-dashboard/DesktopDashboard.html" class="px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg">Dashboard</a>
+          <a href="../desktop-live-matches/DesktopLiveMatches.html" class="px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg">Live Matches</a>
+          <a href="../desktop-tournaments/DesktopTournaments.html" class="px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg">Tournaments</a>
+          <a href="../desktop-countries/DesktopCountries.html" class="px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg">Countries</a>
+          <a href="../desktop-player-universe/DesktopPlayerUniverse.html" class="px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg">Players</a>
+          <a href="../desktop-player-comparison/DesktopPlayerComparison.html" class="px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg">Compare</a>
+          <a href="../desktop-cricket-records/DesktopCricketRecords.html" class="px-gutter-sm py-gutter-sm rounded bg-light-soft-blue dark:bg-dark-soft-blue text-light-on-soft-blue dark:text-dark-on-soft-blue font-label text-label-lg">Records</a>
+          <div class="relative">
+            <button type="button" onclick="window.toggleMoreMenu()" aria-expanded="false" aria-controls="more-nav-menu" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg">
+              <span>More</span>
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">expand_more</span>
+            </button>
+            <div id="more-nav-menu" hidden class="absolute right-0 mt-gutter-xs w-64 rounded-lg bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline shadow-lg p-gutter-sm flex flex-col gap-gutter-xs z-40">
+              <span class="px-gutter-sm py-gutter-xs font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Match Centre</span>
+              <a href="../desktop-match-analytics/DesktopMatchAnalytics.html" class="px-gutter-sm py-gutter-xs rounded text-body-sm hover:bg-light-surface dark:hover:bg-dark-surface">Match Analytics</a>
+              <a href="../desktop-head-to-head/DesktopHeadToHead.html" class="px-gutter-sm py-gutter-xs rounded text-body-sm hover:bg-light-surface dark:hover:bg-dark-surface">Head-to-Head Analytics</a>
+              <span class="px-gutter-sm py-gutter-xs font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant mt-gutter-xs">Community</span>
+              <a href="../desktop-predictions/DesktopPredictions.html" class="px-gutter-sm py-gutter-xs rounded text-body-sm hover:bg-light-surface dark:hover:bg-dark-surface">Predictions</a>
+              <a href="../desktop-leaderboard/DesktopLeaderboard.html" class="px-gutter-sm py-gutter-xs rounded text-body-sm hover:bg-light-surface dark:hover:bg-dark-surface">Leaderboard</a>
+              <a href="../desktop-fan-chat/DesktopFanChat.html" class="px-gutter-sm py-gutter-xs rounded text-body-sm hover:bg-light-surface dark:hover:bg-dark-surface">Fan Chat</a>
+              <span class="px-gutter-sm py-gutter-xs font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant mt-gutter-xs">AI &amp; Sync</span>
+              <a href="../desktop-ai-player-intelligence/DesktopAIPlayerIntelligence.html" class="px-gutter-sm py-gutter-xs rounded text-body-sm hover:bg-light-surface dark:hover:bg-dark-surface">AI Player Intelligence</a>
+              <a href="../desktop-automation-sync/DesktopAutomationSync.html" class="px-gutter-sm py-gutter-xs rounded text-body-sm hover:bg-light-surface dark:hover:bg-dark-surface">Automation &amp; Data Sync</a>
+            </div>
+          </div>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <button data-component-id="button-icon" type="button" onclick="window.toggleKrikbuzzTheme()" aria-label="Toggle theme" class="inline-flex items-center justify-center w-10 h-10 rounded bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <span id="quick-theme-icon" class="material-symbols-outlined text-headline-md" aria-hidden="true">dark_mode</span>
+        </button>
+        <a href="../desktop-settings/DesktopSettings.html" aria-label="Settings" class="inline-flex items-center justify-center w-10 h-10 rounded bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">settings</span>
+        </a>
+        <a href="../desktop-ai-player-intelligence/DesktopAIPlayerIntelligence.html" class="inline-flex items-center justify-center gap-gutter-sm h-10 px-gutter-base rounded bg-light-secondary dark:bg-dark-secondary text-light-on-secondary dark:text-dark-on-secondary font-label text-label-lg hover:opacity-90">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span>
+          <span data-design-text-token="label-lg">AI Intelligence</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-[1440px] mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-xl">
+    <!-- Title & Controls -->
+    <div class="flex flex-wrap items-end justify-between gap-gutter-md">
+      <div>
+        <div class="flex items-center gap-gutter-sm">
+          <h1 data-design-text-token="display-md" class="font-headline text-display-md">Cricket Records Centre</h1>
+          <span class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-light-soft-orange dark:bg-dark-soft-orange text-light-on-soft-orange dark:text-dark-on-soft-orange">Sample / Demo Archive</span>
+        </div>
+        <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant mt-gutter-xs">All-time batting, bowling, team, and milestone records across Test, ODI, T20I, and IPL.</p>
+      </div>
+      <div class="flex items-center gap-gutter-xs">
+        <button type="button" onclick="window.setRecCat(&#39;Batting&#39;, this)" class="rec-cat px-gutter-md py-gutter-xs rounded-full bg-light-primary dark:bg-dark-deep-blue text-light-on-primary dark:text-dark-on-deep-blue font-label text-label-sm">Batting</button>
+        <button type="button" onclick="window.setRecCat(&#39;Bowling&#39;, this)" class="rec-cat px-gutter-md py-gutter-xs rounded-full bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline font-label text-label-sm">Bowling</button>
+        <button type="button" onclick="window.setRecCat(&#39;Team&#39;, this)" class="rec-cat px-gutter-md py-gutter-xs rounded-full bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline font-label text-label-sm">Team</button>
+        <button type="button" onclick="window.setRecCat(&#39;Milestones&#39;, this)" class="rec-cat px-gutter-md py-gutter-xs rounded-full bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline font-label text-label-sm">Milestones</button>
+      </div>
+    </div>
+
+    <!-- Top Record Highlights -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md tabular-nums">
+      <div class="rounded-lg bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline p-gutter-lg">
+        <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">HIGHEST TEST SCORE</span>
+        <p class="font-title text-display-md text-light-primary dark:text-dark-primary mt-gutter-xs">400*</p>
+        <p class="font-body text-body-sm mt-gutter-xs">Brian Lara (WI) vs ENG • 2004</p>
+      </div>
+      <div class="rounded-lg bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline p-gutter-lg">
+        <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">HIGHEST ODI SCORE</span>
+        <p class="font-title text-display-md text-light-on-soft-orange dark:text-dark-on-soft-orange mt-gutter-xs">264</p>
+        <p class="font-body text-body-sm mt-gutter-xs">Rohit Sharma (IND) vs SL • 2014</p>
+      </div>
+      <div class="rounded-lg bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline p-gutter-lg">
+        <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">MOST TEST WICKETS</span>
+        <p class="font-title text-display-md text-light-on-soft-success dark:text-dark-on-soft-success mt-gutter-xs">800</p>
+        <p class="font-body text-body-sm mt-gutter-xs">Muttiah Muralitharan (SL)</p>
+      </div>
+      <div class="rounded-lg bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline p-gutter-lg">
+        <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">FASTEST ODI 100</span>
+        <p class="font-title text-display-md text-light-primary dark:text-dark-primary mt-gutter-xs">31 Balls</p>
+        <p class="font-body text-body-sm mt-gutter-xs">AB de Villiers (SA) vs WI • 2015</p>
+      </div>
+    </section>
+
+    <!-- Search & Records Table -->
+    <section class="rounded-lg bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+        <h2 id="rec-table-title" data-design-text-token="headline-md" class="font-title text-headline-md">Batting Records</h2>
+        <input id="rec-search" type="search" oninput="window.filterRecords()" placeholder="Filter by player, country, or record..." aria-label="Search records" class="w-full sm:w-80 h-10 px-gutter-md rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline text-body-sm">
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse tabular-nums">
+          <thead>
+            <tr class="border-b border-light-outline dark:border-dark-outline font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              <th class="py-gutter-sm pr-gutter-md">Record</th>
+              <th class="py-gutter-sm pr-gutter-md">Holder</th>
+              <th class="py-gutter-sm pr-gutter-md">Format</th>
+              <th class="py-gutter-sm pr-gutter-md">Milestone</th>
+              <th class="py-gutter-sm">Year</th>
+            </tr>
+          </thead>
+          <tbody id="rec-tbody" class="divide-y divide-light-outline dark:divide-dark-outline text-body-sm"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var STORAGE_KEY = 'krikbuzz-theme';
+      var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+      var activeCat = 'Batting';
+      var RECORDS = {
+        Batting: [
+          ['Most International Runs', 'Sachin Tendulkar (IND)', 'All', '34,357', '1989–2013'],
+          ['Most ODI Centuries', 'Virat Kohli (IND)', 'ODI', '50', '2008–Present'],
+          ['Highest Test Individual Score', 'Brian Lara (WI)', 'Test', '400*', '2004'],
+          ['Fastest T20I Century (Full Member)', 'David Miller / Rohit Sharma', 'T20I', '35 Balls', '2017']
+        ],
+        Bowling: [
+          ['Most Test Wickets', 'Muttiah Muralitharan (SL)', 'Test', '800', '1992–2010'],
+          ['Best Bowling in an Innings (Test)', 'Jim Laker (ENG) / Anil Kumble (IND)', 'Test', '10/53 & 10/74', '1956 / 1999'],
+          ['Most ODI Wickets', 'Muttiah Muralitharan (SL)', 'ODI', '534', '1993–2011'],
+          ['Best T20I Figures', 'Deepak Chahar (IND)', 'T20I', '6/7', '2019']
+        ],
+        Team: [
+          ['Highest Test Team Total', 'Sri Lanka vs IND', 'Test', '952/6d', '1997'],
+          ['Highest ODI Team Total', 'England vs NED', 'ODI', '498/4', '2022'],
+          ['Highest T20I Team Total', 'India vs BAN', 'T20I', '297/6', '2024'],
+          ['Lowest Test Team Total', 'New Zealand vs ENG', 'Test', '26', '1955']
+        ],
+        Milestones: [
+          ['Most International Centuries', 'Sachin Tendulkar (IND)', 'All', '100', '2012'],
+          ['Fastest to 13,000 ODI Runs', 'Virat Kohli (IND)', 'ODI', '267 Inns', '2023'],
+          ['Most Sixes in International Cricket', 'Rohit Sharma (IND)', 'All', '620+', 'Present'],
+          ['Demo Benchmark All-Rounder Index', 'Dheeraj Varma (IND • Demo)', 'All', '91.4 Rating', '2026']
+        ]
+      };
+
+      window.filterRecords = function () {
+        var q = (document.getElementById('rec-search').value || '').toLowerCase();
+        var rows = (RECORDS[activeCat] || []).filter(function (r) {
+          return !q || r.join(' ').toLowerCase().includes(q);
+        });
+        document.getElementById('rec-tbody').innerHTML = rows.map(function (r) {
+          return '<tr>' +
+            '<td class="py-gutter-sm pr-gutter-md font-title">' + r[0] + '</td>' +
+            '<td class="py-gutter-sm pr-gutter-md">' + r[1] + '</td>' +
+            '<td class="py-gutter-sm pr-gutter-md"><span class="px-gutter-sm py-gutter-xs rounded bg-light-soft-blue dark:bg-dark-soft-blue text-light-on-soft-blue dark:text-dark-on-soft-blue font-label text-label-sm">' + r[2] + '</span></td>' +
+            '<td class="py-gutter-sm pr-gutter-md font-mono text-light-on-soft-success dark:text-dark-on-soft-success">' + r[3] + '</td>' +
+            '<td class="py-gutter-sm font-mono text-light-on-surface-variant dark:text-dark-on-surface-variant">' + r[4] + '</td>' +
+          '</tr>';
+        }).join('') || '<tr><td colspan="5" class="py-gutter-md text-center text-light-on-surface-variant dark:text-dark-on-surface-variant">No matching records found.</td></tr>';
+      };
+
+      window.setRecCat = function (cat, btn) {
+        activeCat = cat;
+        document.getElementById('rec-table-title').textContent = cat + ' Records';
+        document.querySelectorAll('.rec-cat').forEach(function (b) {
+          b.className = b === btn
+            ? 'rec-cat px-gutter-md py-gutter-xs rounded-full bg-light-primary dark:bg-dark-deep-blue text-light-on-primary dark:text-dark-on-deep-blue font-label text-label-sm'
+            : 'rec-cat px-gutter-md py-gutter-xs rounded-full bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline font-label text-label-sm';
+        });
+        window.filterRecords();
+      };
+
+      function apply(pref) {
+        var isDark = pref === 'dark' || (pref === 'system' && mq && mq.matches);
+        document.documentElement.classList.toggle('dark', isDark);
+        var icon = document.getElementById('quick-theme-icon');
+        if (icon) icon.textContent = isDark ? 'light_mode' : 'dark_mode';
+      }
+      window.toggleKrikbuzzTheme = function () {
+        var next = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
+        try { localStorage.setItem(STORAGE_KEY, next); } catch (e) {}
+        apply(next);
+      };
+      window.toggleMoreMenu = function () {
+        var m = document.getElementById('more-nav-menu');
+        if (m) m.hidden = !m.hidden;
+      };
+      if (mq && mq.addEventListener) mq.addEventListener('change', function () {
+        try { if ((localStorage.getItem(STORAGE_KEY) || 'system') === 'system') apply('system'); } catch (e) {}
+      });
+      window.addEventListener('storage', function (e) { if (e.key === STORAGE_KEY) apply(e.newValue || 'system'); });
+      try { apply(localStorage.getItem(STORAGE_KEY) || 'system'); } catch (e) { apply('system'); }
+      window.filterRecords();
+    })();
+  </script>
+
+
+</body></html>

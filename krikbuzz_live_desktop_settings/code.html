@@ -1,0 +1,390 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Krikbuzz Live — Desktop Settings</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-surface': '#F5F7FC',
+        'light-surface-secondary': '#FFFFFF',
+        'light-surface-card': '#FFFFFF',
+        'light-surface-elevated': '#F0F4FF',
+        'light-on-surface': '#172033',
+        'light-on-surface-variant': '#5A677D',
+        'light-outline': '#E5EAF3',
+        'light-primary': '#2447E8',
+        'light-on-primary': '#FFFFFF',
+        'light-deep-blue': '#111B3C',
+        'light-on-deep-blue': '#FFFFFF',
+        'light-soft-blue': '#EAF0FF',
+        'light-on-soft-blue': '#2447E8',
+        'light-secondary': '#FF7138',
+        'light-on-secondary': '#172033',
+        'light-soft-orange': '#FFF0E8',
+        'light-on-soft-orange': '#B83B0A',
+        'light-success': '#16A36A',
+        'light-on-success': '#282828',
+        'light-soft-success': '#E6F7F0',
+        'light-on-soft-success': '#0E7A4E',
+        'light-live': '#E11D48',
+        'light-on-live': '#FFFFFF',
+        'light-live-container': '#FFE4E6',
+        'light-on-live-container': '#BE123C',
+        'dark-surface': '#080B14',
+        'dark-surface-secondary': '#0E1422',
+        'dark-surface-card': '#151E30',
+        'dark-surface-elevated': '#1C2940',
+        'dark-on-surface': '#F8FAFC',
+        'dark-on-surface-variant': '#A7B1C2',
+        'dark-outline': '#26334A',
+        'dark-primary': '#4169FF',
+        'dark-on-primary': '#060606',
+        'dark-deep-blue': '#2447E8',
+        'dark-on-deep-blue': '#FFFFFF',
+        'dark-soft-blue': '#17254D',
+        'dark-on-soft-blue': '#93B0FF',
+        'dark-secondary': '#FF7138',
+        'dark-on-secondary': '#080B14',
+        'dark-soft-orange': '#331B12',
+        'dark-on-soft-orange': '#FF9A65',
+        'dark-success': '#20C997',
+        'dark-on-success': '#080B14',
+        'dark-soft-success': '#0D2B22',
+        'dark-on-soft-success': '#20C997',
+        'dark-live': '#FF4757',
+        'dark-on-live': '#080B14',
+        'dark-live-container': '#381219',
+        'dark-on-live-container': '#FF6B78',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-base': '16px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+        'page-margin-mobile': '16px',
+      },
+      fontFamily: {
+        'display': ['"Playfair"', 'sans-serif'],
+        'headline': ['"Playfair"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['34px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.15px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.35px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <script>
+    (function () {
+      var stored = 'system';
+      try { stored = localStorage.getItem('krikbuzz-theme') || 'system'; } catch (e) {}
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var isDark = stored === 'dark' || (stored === 'system' && prefersDark);
+      document.documentElement.classList.toggle('dark', isDark);
+      document.documentElement.setAttribute('data-theme', stored);
+    })();
+  </script>
+  <style>
+    :root { --logo-ball-stroke: #FFFFFF; }
+    html.dark { --logo-ball-stroke: #080B14; }
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body min-h-[1024px] transition-colors duration-state-change ease-state-change" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Top Broadcast Navigation -->
+  <header class="sticky top-0 z-30 bg-light-surface-secondary dark:bg-dark-surface-secondary border-b border-light-outline dark:border-dark-outline">
+    <div class="max-w-[1440px] mx-auto px-page-margin h-[68px] flex items-center justify-between gap-gutter-lg">
+      <div class="flex items-center gap-gutter-xl">
+        <a href="../desktop-dashboard/DesktopDashboard.html" class="flex items-center gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary rounded">
+          <svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <rect width="36" height="36" rx="10" fill="#2447E8"></rect>
+            <path d="M12 10V26M18 9V26M24 10V26" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"></path>
+            <path d="M10.5 10.5H15.5M20.5 10.5H25.5" stroke="#FF7138" stroke-width="2.2" stroke-linecap="round"></path>
+            <circle cx="26" cy="24" r="4.5" fill="#FF7138" style="stroke: var(--logo-ball-stroke);" stroke-width="1.5"></circle>
+          </svg>
+          <div class="flex items-baseline gap-gutter-xs">
+            <span data-design-text-token="headline-md" class="font-title text-headline-md text-light-on-surface dark:text-dark-on-surface tracking-tight">Krikbuzz</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-soft-orange dark:text-dark-on-soft-orange bg-light-soft-orange dark:bg-dark-soft-orange px-gutter-sm py-gutter-xs rounded-full">Live</span>
+          </div>
+        </a>
+
+        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-xs">
+          <a href="../desktop-dashboard/DesktopDashboard.html" class="px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-elevated dark:hover:bg-dark-surface-card font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Dashboard</span>
+          </a>
+          <a href="../desktop-live-matches/DesktopLiveMatches.html" class="px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-elevated dark:hover:bg-dark-surface-card font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Live Matches</span>
+          </a>
+          <a href="../desktop-match-analytics/DesktopMatchAnalytics.html" class="px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-elevated dark:hover:bg-dark-surface-card font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Match Analytics</span>
+          </a>
+          <a href="../desktop-player-performance/DesktopPlayerPerformance.html" class="px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-elevated dark:hover:bg-dark-surface-card font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Players</span>
+          </a>
+          <a href="../desktop-predictions/DesktopPredictions.html" class="px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-elevated dark:hover:bg-dark-surface-card font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Predictions</span>
+          </a>
+          <a href="../desktop-leaderboard/DesktopLeaderboard.html" class="px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-elevated dark:hover:bg-dark-surface-card font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Leaderboard</span>
+          </a>
+          <a href="../desktop-fan-chat/DesktopFanChat.html" class="px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-elevated dark:hover:bg-dark-surface-card font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Fan Chat</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" onclick="window.toggleKrikbuzzTheme()" aria-label="Toggle light or dark theme" class="inline-flex items-center justify-center w-10 h-10 rounded bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-soft-blue dark:hover:bg-dark-soft-blue hover:text-light-on-soft-blue dark:hover:text-dark-on-soft-blue transition-colors duration-state-change ease-state-change">
+          <span id="quick-theme-icon" class="material-symbols-outlined text-headline-md" aria-hidden="true">dark_mode</span>
+        </button>
+
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Settings active" class="inline-flex items-center justify-center w-10 h-10 rounded bg-light-soft-blue dark:bg-dark-soft-blue border border-light-primary dark:border-dark-primary text-light-on-soft-blue dark:text-dark-on-soft-blue">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">settings</span>
+        </button>
+
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm h-10 px-gutter-base rounded bg-light-secondary dark:bg-dark-secondary text-light-on-secondary dark:text-dark-on-secondary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span>
+          <span data-design-text-token="label-lg">Ask Krikbuzz AI</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Settings Workspace -->
+  <main class="max-w-[1040px] mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-xl">
+
+    <!-- Page Header -->
+    <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+      <div>
+        <h1 data-design-text-token="display-md" class="font-headline text-display-md text-light-on-surface dark:text-dark-on-surface">Settings</h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant mt-gutter-xs">Customize your Krikbuzz Live appearance, live match alerts, and broadcast telemetry.</p>
+      </div>
+      <a href="../desktop-dashboard/DesktopDashboard.html" class="inline-flex items-center gap-gutter-xs px-gutter-base py-gutter-sm rounded bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-label text-label-lg hover:border-light-primary dark:hover:border-dark-primary">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+        <span data-design-text-token="label-lg">Back to Dashboard</span>
+      </a>
+    </div>
+
+    <!-- Theme Appearance Card -->
+    <section aria-label="Theme appearance" class="rounded-xl bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline p-gutter-xl flex flex-col gap-gutter-lg">
+      <header class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-light-outline dark:border-dark-outline pb-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="w-10 h-10 rounded-lg bg-light-soft-blue dark:bg-dark-soft-blue text-light-on-soft-blue dark:text-dark-on-soft-blue flex items-center justify-center">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">palette</span>
+          </span>
+          <div>
+            <h2 data-design-text-token="headline-md" class="font-title text-headline-md text-light-on-surface dark:text-dark-on-surface">Appearance &amp; Theme</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Applies instantly across scorecards, charts, dialogs, and mobile views</p>
+          </div>
+        </div>
+        <span id="active-theme-pill" data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-md py-gutter-xs rounded-full bg-light-soft-orange dark:bg-dark-soft-orange text-light-on-soft-orange dark:text-dark-on-soft-orange uppercase">System Default</span>
+      </header>
+
+      <!-- 3-Option Visual Theme Selector -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg" role="radiogroup" aria-label="Select application theme">
+        <!-- Light Option -->
+        <button type="button" data-theme-option="light" onclick="window.setKrikbuzzTheme(&#39;light&#39;)" class="text-left rounded-lg border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface p-gutter-base flex flex-col gap-gutter-md transition-all hover:border-light-primary dark:hover:border-dark-primary">
+          <!-- Mini Light Preview -->
+          <div class="w-full h-24 rounded-md bg-light-surface border border-light-outline p-gutter-sm flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span class="w-12 h-2.5 rounded-full bg-light-primary"></span>
+              <span class="w-5 h-2.5 rounded-full bg-light-secondary"></span>
+            </div>
+            <div class="rounded bg-light-surface-secondary border border-light-outline p-gutter-xs flex items-center justify-between">
+              <span class="w-14 h-2 rounded bg-light-on-surface"></span>
+              <span class="w-8 h-2 rounded bg-light-on-surface-variant"></span>
+            </div>
+          </div>
+          <div class="flex items-center justify-between">
+            <div>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface block">Light</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Crisp daytime broadcast</span>
+            </div>
+            <span class="material-symbols-outlined text-headline-md text-light-on-soft-blue dark:text-dark-on-soft-blue" aria-hidden="true">light_mode</span>
+          </div>
+        </button>
+
+        <!-- Dark Option -->
+        <button type="button" data-theme-option="dark" onclick="window.setKrikbuzzTheme(&#39;dark&#39;)" class="text-left rounded-lg border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface p-gutter-base flex flex-col gap-gutter-md transition-all hover:border-light-primary dark:hover:border-dark-primary">
+          <!-- Mini Dark Preview -->
+          <div class="w-full h-24 rounded-md bg-dark-surface border border-dark-outline p-gutter-sm flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span class="w-12 h-2.5 rounded-full bg-dark-primary"></span>
+              <span class="w-5 h-2.5 rounded-full bg-dark-secondary"></span>
+            </div>
+            <div class="rounded bg-dark-surface-card border border-dark-outline p-gutter-xs flex items-center justify-between">
+              <span class="w-14 h-2 rounded bg-dark-on-surface"></span>
+              <span class="w-8 h-2 rounded bg-dark-on-surface-variant"></span>
+            </div>
+          </div>
+          <div class="flex items-center justify-between">
+            <div>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface block">Dark</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Night match studio</span>
+            </div>
+            <span class="material-symbols-outlined text-headline-md text-light-on-soft-blue dark:text-dark-on-soft-blue" aria-hidden="true">dark_mode</span>
+          </div>
+        </button>
+
+        <!-- System Default Option -->
+        <button type="button" data-theme-option="system" onclick="window.setKrikbuzzTheme(&#39;system&#39;)" class="text-left rounded-lg border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface p-gutter-base flex flex-col gap-gutter-md transition-all hover:border-light-primary dark:hover:border-dark-primary">
+          <!-- Mini Split Preview -->
+          <div class="w-full h-24 rounded-md overflow-hidden border border-light-outline dark:border-dark-outline grid grid-cols-2">
+            <div class="bg-light-surface p-gutter-sm flex flex-col justify-between">
+              <span class="w-8 h-2.5 rounded-full bg-light-primary"></span>
+              <div class="h-6 rounded bg-light-surface-secondary border border-light-outline"></div>
+            </div>
+            <div class="bg-dark-surface p-gutter-sm flex flex-col justify-between">
+              <span class="w-8 h-2.5 rounded-full bg-dark-secondary"></span>
+              <div class="h-6 rounded bg-dark-surface-card border border-dark-outline"></div>
+            </div>
+          </div>
+          <div class="flex items-center justify-between">
+            <div>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface block">System Default</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Sync with device OS</span>
+            </div>
+            <span class="material-symbols-outlined text-headline-md text-light-on-soft-blue dark:text-dark-on-soft-blue" aria-hidden="true">contrast</span>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- Broadcast & Telemetry Preferences -->
+    <section aria-label="Broadcast preferences" class="rounded-xl bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline p-gutter-xl flex flex-col gap-gutter-md">
+      <h2 data-design-text-token="headline-md" class="font-title text-headline-md text-light-on-surface dark:text-dark-on-surface">Match &amp; Broadcast Preferences</h2>
+      <div class="divide-y divide-light-outline dark:divide-dark-outline">
+        <div class="py-gutter-md flex items-center justify-between gap-gutter-base">
+          <div>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface block">Live Wicket &amp; Milestone Alerts</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Instant push notifications for wickets, 50s, and 100s</span>
+          </div>
+          <span class="px-gutter-md py-gutter-xs rounded-full bg-light-soft-success dark:bg-dark-soft-success text-light-on-soft-success dark:text-dark-on-soft-success font-label text-label-sm">Enabled</span>
+        </div>
+        <div class="py-gutter-md flex items-center justify-between gap-gutter-base">
+          <div>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface block">Win Probability Telemetry</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Display live momentum curves on dashboard scorecards</span>
+          </div>
+          <span class="px-gutter-md py-gutter-xs rounded-full bg-light-soft-success dark:bg-dark-soft-success text-light-on-soft-success dark:text-dark-on-soft-success font-label text-label-sm">Enabled</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      var STORAGE_KEY = 'krikbuzz-theme';
+      var mediaQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+      function applyTheme(pref) {
+        var isDark = pref === 'dark' || (pref === 'system' && mediaQuery && mediaQuery.matches);
+        document.documentElement.classList.toggle('dark', isDark);
+        document.documentElement.setAttribute('data-theme', pref);
+
+        var icon = document.getElementById('quick-theme-icon');
+        if (icon) icon.textContent = isDark ? 'light_mode' : 'dark_mode';
+
+        var pill = document.getElementById('active-theme-pill');
+        if (pill) {
+          pill.textContent = pref === 'light' ? 'Light Mode' : pref === 'dark' ? 'Dark Mode' : 'System Default';
+        }
+
+        var buttons = document.querySelectorAll('[data-theme-option]');
+        buttons.forEach(function (btn) {
+          var active = btn.getAttribute('data-theme-option') === pref;
+          btn.classList.toggle('ring-2', active);
+          btn.classList.toggle('ring-light-primary', active);
+          btn.classList.toggle('dark:ring-dark-primary', active);
+        });
+      }
+
+      window.setKrikbuzzTheme = function (pref) {
+        try { localStorage.setItem(STORAGE_KEY, pref); } catch (e) {}
+        applyTheme(pref);
+      };
+
+      window.toggleKrikbuzzTheme = function () {
+        var isDarkNow = document.documentElement.classList.contains('dark');
+        window.setKrikbuzzTheme(isDarkNow ? 'light' : 'dark');
+      };
+
+      if (mediaQuery && mediaQuery.addEventListener) {
+        mediaQuery.addEventListener('change', function () {
+          var current = 'system';
+          try { current = localStorage.getItem(STORAGE_KEY) || 'system'; } catch (e) {}
+          if (current === 'system') applyTheme('system');
+        });
+      }
+
+      window.addEventListener('storage', function (e) {
+        if (e.key === STORAGE_KEY) applyTheme(e.newValue || 'system');
+      });
+
+      var initial = 'system';
+      try { initial = localStorage.getItem(STORAGE_KEY) || 'system'; } catch (e) {}
+      applyTheme(initial);
+    })();
+  </script>
+
+
+</body></html>

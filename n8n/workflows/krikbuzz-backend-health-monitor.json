@@ -1,0 +1,207 @@
+{
+  "id": "krikbuzz-health-monitor-1",
+  "name": "Krikbuzz Backend Health Monitor",
+  "active": true,
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 5
+            }
+          ]
+        }
+      },
+      "id": "schedule-trigger-1",
+      "name": "Schedule Trigger (Every 5m)",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [240, 220]
+    },
+    {
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "id": "manual-trigger-1",
+      "name": "When Executed by CLI or Manual",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [240, 400]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/health",
+        "options": {
+          "timeout": 5000
+        }
+      },
+      "id": "http-health-1",
+      "name": "GET /api/health",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "cond-status-up",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "UP",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "cond-db-connected",
+              "leftValue": "={{ $json.databaseConnected }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      },
+      "id": "if-healthy-1",
+      "name": "Check Backend & Neon DB",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [720, 300]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "res-healthy",
+              "name": "monitorStatus",
+              "value": "HEALTHY",
+              "type": "string"
+            },
+            {
+              "id": "res-service",
+              "name": "service",
+              "value": "={{ $json.service }}",
+              "type": "string"
+            },
+            {
+              "id": "res-db",
+              "name": "databaseConnected",
+              "value": "={{ $json.databaseConnected }}",
+              "type": "boolean"
+            },
+            {
+              "id": "res-ts",
+              "name": "checkedAt",
+              "value": "={{ $json.timestamp }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "set-healthy-1",
+      "name": "Record Healthy Status",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [960, 200]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "res-unhealthy",
+              "name": "monitorStatus",
+              "value": "UNHEALTHY",
+              "type": "string"
+            },
+            {
+              "id": "res-reason",
+              "name": "failureReason",
+              "value": "={{ $json.databaseConnected === false ? 'Neon PostgreSQL disconnected' : 'Backend /api/health check failed' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "set-unhealthy-1",
+      "name": "Record Failure Status",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [960, 420]
+    }
+  ],
+  "connections": {
+    "Schedule Trigger (Every 5m)": {
+      "main": [
+        [
+          {
+            "node": "GET /api/health",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When Executed by CLI or Manual": {
+      "main": [
+        [
+          {
+            "node": "GET /api/health",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GET /api/health": {
+      "main": [
+        [
+          {
+            "node": "Check Backend & Neon DB",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Backend & Neon DB": {
+      "main": [
+        [
+          {
+            "node": "Record Healthy Status",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Record Failure Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

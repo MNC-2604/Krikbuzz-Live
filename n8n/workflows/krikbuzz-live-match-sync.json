@@ -1,0 +1,196 @@
+{
+  "id": "krikbuzz-live-match-sync-1",
+  "name": "Krikbuzz Live Match Sync",
+  "active": true,
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 15
+            }
+          ]
+        }
+      },
+      "id": "sync-schedule-1",
+      "name": "Schedule Trigger (Every 15m - Free Quota Safe)",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [220, 220]
+    },
+    {
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "id": "sync-manual-1",
+      "name": "When Executed by CLI or Manual",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [220, 400]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "http://localhost:8080/api/provider/status",
+        "options": {
+          "timeout": 5000
+        }
+      },
+      "id": "sync-get-provider-status-1",
+      "name": "Spring Boot GET /api/provider/status",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [460, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "cond-prov-enabled",
+              "leftValue": "={{ Boolean($json.configured) && ($json.remainingHitsToday ?? 0) > 0 }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      },
+      "id": "sync-if-provider-1",
+      "name": "Is Cricket Provider Configured?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [720, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://localhost:8080/api/provider/sync?includeDetails=true&maxDetailMatches=1",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Sync-Secret",
+              "value": "={{ $env.CRICAPI_SYNC_SECRET || '' }}"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 10000
+        }
+      },
+      "id": "sync-trigger-backend-1",
+      "name": "Trigger Spring Boot CricAPI Sync",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [980, 180]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "skip-status",
+              "name": "syncStatus",
+              "value": "={{ $json.state || 'PROVIDER_UNAVAILABLE' }}",
+              "type": "string"
+            },
+            {
+              "id": "skip-note",
+              "name": "note",
+              "value": "CRICAPI_API_KEY not configured or daily free quota exhausted. Spring Boot reachable; no fake data generated.",
+              "type": "string"
+            },
+            {
+              "id": "skip-hits",
+              "name": "remainingHitsToday",
+              "value": "={{ $json.remainingHitsToday ?? 0 }}",
+              "type": "number"
+            },
+            {
+              "id": "skip-ts",
+              "name": "checkedAt",
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "sync-record-skipped-1",
+      "name": "Record Provider Unavailable",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [980, 420]
+    }
+  ],
+  "connections": {
+    "Schedule Trigger (Every 15m - Free Quota Safe)": {
+      "main": [
+        [
+          {
+            "node": "Spring Boot GET /api/provider/status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When Executed by CLI or Manual": {
+      "main": [
+        [
+          {
+            "node": "Spring Boot GET /api/provider/status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Spring Boot GET /api/provider/status": {
+      "main": [
+        [
+          {
+            "node": "Is Cricket Provider Configured?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is Cricket Provider Configured?": {
+      "main": [
+        [
+          {
+            "node": "Trigger Spring Boot CricAPI Sync",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Record Provider Unavailable",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "krikbuzz-live-match-sync-v2"
+}

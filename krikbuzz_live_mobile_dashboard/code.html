@@ -1,0 +1,491 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Krikbuzz Live — Mobile Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-surface': '#F5F7FC',
+        'light-surface-secondary': '#FFFFFF',
+        'light-surface-card': '#FFFFFF',
+        'light-surface-elevated': '#F0F4FF',
+        'light-on-surface': '#172033',
+        'light-on-surface-variant': '#5A677D',
+        'light-outline': '#E5EAF3',
+        'light-primary': '#2447E8',
+        'light-on-primary': '#FFFFFF',
+        'light-deep-blue': '#111B3C',
+        'light-on-deep-blue': '#FFFFFF',
+        'light-soft-blue': '#EAF0FF',
+        'light-on-soft-blue': '#2447E8',
+        'light-secondary': '#FF7138',
+        'light-on-secondary': '#172033',
+        'light-soft-orange': '#FFF0E8',
+        'light-on-soft-orange': '#B83B0A',
+        'light-success': '#16A36A',
+        'light-on-success': '#282828',
+        'light-soft-success': '#E6F7F0',
+        'light-on-soft-success': '#0E7A4E',
+        'light-live': '#E11D48',
+        'light-on-live': '#FFFFFF',
+        'light-live-container': '#FFE4E6',
+        'light-on-live-container': '#BE123C',
+        'dark-surface': '#080B14',
+        'dark-surface-secondary': '#0E1422',
+        'dark-surface-card': '#151E30',
+        'dark-surface-elevated': '#1C2940',
+        'dark-on-surface': '#F8FAFC',
+        'dark-on-surface-variant': '#A7B1C2',
+        'dark-outline': '#26334A',
+        'dark-primary': '#4169FF',
+        'dark-on-primary': '#060606',
+        'dark-deep-blue': '#2447E8',
+        'dark-on-deep-blue': '#FFFFFF',
+        'dark-soft-blue': '#17254D',
+        'dark-on-soft-blue': '#93B0FF',
+        'dark-secondary': '#FF7138',
+        'dark-on-secondary': '#080B14',
+        'dark-soft-orange': '#331B12',
+        'dark-on-soft-orange': '#FF9A65',
+        'dark-success': '#20C997',
+        'dark-on-success': '#080B14',
+        'dark-soft-success': '#0D2B22',
+        'dark-on-soft-success': '#20C997',
+        'dark-live': '#FF4757',
+        'dark-on-live': '#080B14',
+        'dark-live-container': '#381219',
+        'dark-on-live-container': '#FF6B78',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-base': '16px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+        'page-margin-mobile': '16px',
+      },
+      fontFamily: {
+        'display': ['"Playfair"', 'sans-serif'],
+        'headline': ['"Playfair"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['34px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.15px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.35px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <script>
+    (function () {
+      var stored = 'system';
+      try { stored = localStorage.getItem('krikbuzz-theme') || 'system'; } catch (e) {}
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var isDark = stored === 'dark' || (stored === 'system' && prefersDark);
+      document.documentElement.classList.toggle('dark', isDark);
+      document.documentElement.setAttribute('data-theme', stored);
+    })();
+  </script>
+  <style>
+    :root {
+      --chart-grid: #E5EAF3;
+      --chart-area: #EAF0FF;
+      --chart-primary: #2447E8;
+      --chart-secondary: #FF7138;
+      --chart-dot-stroke: #FFFFFF;
+      --chart-label: #5A677D;
+      --chart-label-accent: #2447E8;
+      --logo-ball-stroke: #FFFFFF;
+    }
+    html.dark {
+      --chart-grid: #26334A;
+      --chart-area: #17254D;
+      --chart-primary: #4169FF;
+      --chart-secondary: #FF7138;
+      --chart-dot-stroke: #151E30;
+      --chart-label: #A7B1C2;
+      --chart-label-accent: #93B0FF;
+      --logo-ball-stroke: #080B14;
+    }
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body min-h-[884px] overflow-x-hidden transition-colors duration-state-change ease-state-change" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Mobile App Header -->
+  <header class="sticky top-0 z-30 bg-light-surface-secondary dark:bg-dark-surface-secondary border-b border-light-outline dark:border-dark-outline">
+    <div class="px-page-margin-mobile h-14 flex items-center justify-between gap-gutter-sm">
+      <a href="#mobile-dashboard" class="flex items-center gap-gutter-sm">
+        <svg width="28" height="28" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect width="36" height="36" rx="10" fill="#2447E8"></rect>
+          <path d="M12 10V26M18 9V26M24 10V26" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"></path>
+          <path d="M10.5 10.5H15.5M20.5 10.5H25.5" stroke="#FF7138" stroke-width="2.2" stroke-linecap="round"></path>
+          <circle cx="26" cy="24" r="4.5" fill="#FF7138" style="stroke: var(--logo-ball-stroke);" stroke-width="1.5"></circle>
+        </svg>
+        <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Krikbuzz Live</span>
+      </a>
+
+      <div class="flex items-center gap-gutter-xs">
+        <!-- COMPONENT: badge-status -->
+        <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-live-container dark:bg-dark-live-container text-light-on-live-container dark:text-dark-on-live-container font-label text-label-sm uppercase">
+          <span class="w-1.5 h-1.5 rounded-full bg-light-live dark:bg-dark-live" aria-hidden="true"></span>
+          <span data-design-text-token="label-sm">3 Live</span>
+        </span>
+
+        <!-- Quick Theme Toggle -->
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" onclick="window.toggleKrikbuzzTheme()" aria-label="Toggle light or dark theme" class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <span id="mobile-theme-icon" class="material-symbols-outlined text-headline-md" aria-hidden="true">dark_mode</span>
+        </button>
+
+        <!-- Mobile Settings Trigger -->
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" onclick="window.openMobileSettings()" aria-label="Open settings" class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">settings</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Main Content (extra bottom padding for fixed nav + floating AI) -->
+  <main class="px-page-margin-mobile py-gutter-base pb-28 flex flex-col gap-gutter-lg max-w-full overflow-x-hidden">
+
+    <!-- Compact Live Match Hero Card -->
+    <section aria-label="Featured live match" class="rounded-lg bg-light-surface-card dark:bg-gradient-to-br dark:from-dark-surface-elevated dark:via-dark-surface-card dark:to-dark-surface-secondary border border-light-outline dark:border-dark-outline p-gutter-base flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase px-gutter-sm py-gutter-xs rounded-full bg-light-secondary dark:bg-dark-secondary text-light-on-secondary dark:text-dark-on-secondary">Live • 2nd T20I</span>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">MUMBAI • TARGET 216</span>
+      </div>
+
+      <!-- Scores Row -->
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex flex-col">
+          <div class="flex items-center gap-gutter-xs">
+            <span class="w-5 h-5 rounded-sm bg-light-primary dark:bg-dark-deep-blue text-light-on-primary dark:text-dark-on-deep-blue font-label text-label-sm flex items-center justify-center">IN</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">India</span>
+          </div>
+          <div class="flex items-baseline gap-gutter-xs mt-gutter-xs">
+            <span data-design-text-token="display-lg-mobile" class="font-title text-display-lg-mobile text-light-on-surface dark:text-dark-on-surface tabular-nums">194/4</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">(18.2)</span>
+          </div>
+        </div>
+
+        <div class="flex flex-col items-end">
+          <div class="flex items-center gap-gutter-xs">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant">Australia</span>
+            <span class="w-5 h-5 rounded-sm bg-light-surface-elevated dark:bg-dark-surface-elevated border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-label text-label-sm flex items-center justify-center">AU</span>
+          </div>
+          <div class="flex items-baseline gap-gutter-xs mt-gutter-xs">
+            <span data-design-text-token="headline-md" class="font-title text-headline-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">215/6</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">(20.0)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Match Equation Banner -->
+      <div class="rounded bg-light-surface dark:bg-dark-surface-secondary border border-light-outline dark:border-dark-outline px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-soft-orange dark:text-dark-on-soft-orange">IND need 22 off 10 balls</span>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">CRR 10.58</span>
+      </div>
+
+      <!-- Compact Crease & This Over -->
+      <div class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline dark:border-dark-outline">
+        <div class="flex flex-col">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">S. Yadav* <strong>74(36)</strong></span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">H. Pandya 31(14)</span>
+        </div>
+        <div class="flex items-center gap-gutter-xs">
+          <span data-design-text-token="mono-sm" class="w-6 h-6 rounded-full bg-light-surface-elevated dark:bg-dark-surface-elevated text-light-on-surface dark:text-dark-on-surface font-mono text-mono-sm flex items-center justify-center tabular-nums">1</span>
+          <span data-design-text-token="mono-sm" class="w-6 h-6 rounded-full bg-light-primary dark:bg-dark-deep-blue text-light-on-primary dark:text-dark-on-deep-blue font-mono text-mono-sm flex items-center justify-center tabular-nums">4</span>
+          <span data-design-text-token="mono-sm" class="w-6 h-6 rounded-full bg-light-secondary dark:bg-dark-secondary text-light-on-secondary dark:text-dark-on-secondary font-mono text-mono-sm flex items-center justify-center tabular-nums">6</span>
+          <span data-design-text-token="mono-sm" class="w-6 h-6 rounded-full bg-light-live-container dark:bg-dark-live-container text-light-on-live-container dark:text-dark-on-live-container font-mono text-mono-sm flex items-center justify-center">W</span>
+          <span data-design-text-token="mono-sm" class="w-6 h-6 rounded-full bg-light-surface-elevated dark:bg-dark-surface-elevated text-light-on-surface dark:text-dark-on-surface font-mono text-mono-sm flex items-center justify-center tabular-nums">2</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Swipeable Match Scorecards -->
+    <section aria-label="Other live and upcoming matches" class="flex flex-col gap-gutter-sm w-full overflow-hidden">
+      <div class="flex items-center justify-between">
+        <h2 data-design-text-token="headline-md" class="font-title text-headline-md text-light-on-surface dark:text-dark-on-surface">Match Center</h2>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-soft-blue dark:text-dark-on-soft-blue">Swipe</span>
+      </div>
+
+      <div class="flex gap-gutter-md overflow-x-auto snap-x snap-mandatory no-scrollbar pb-gutter-xs">
+        <!-- Card 1 -->
+        <a href="#aus-eng" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="snap-start shrink-0 w-[264px] rounded-lg bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline p-gutter-base flex flex-col gap-gutter-sm">
+          <header class="flex items-center justify-between">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">2nd ODI • Melbourne</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-live-container dark:text-dark-on-live-container bg-light-live-container dark:bg-dark-live-container px-gutter-sm py-gutter-xs rounded-full uppercase">Live</span>
+          </header>
+          <div class="flex items-center justify-between tabular-nums">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">AUS 241/6</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">43.2 ov</span>
+          </div>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-soft-blue dark:text-dark-on-soft-blue">England won toss &amp; chose to bowl</p>
+        </a>
+
+        <!-- Card 2 -->
+        <a href="#eng-sa" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="snap-start shrink-0 w-[264px] rounded-lg bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline p-gutter-base flex flex-col gap-gutter-sm">
+          <header class="flex items-center justify-between">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">3rd ODI • Lord&#39;s</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-soft-success dark:text-dark-on-soft-success bg-light-soft-success dark:bg-dark-soft-success px-gutter-sm py-gutter-xs rounded-full">Result</span>
+          </header>
+          <div class="flex items-center justify-between tabular-nums">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">ENG 289/6</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">SA 285/8</span>
+          </div>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-soft-success dark:text-dark-on-soft-success">England won by 4 wickets</p>
+        </a>
+
+        <!-- Card 3 -->
+        <a href="#sa-nz" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="snap-start shrink-0 w-[264px] rounded-lg bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline p-gutter-base flex flex-col gap-gutter-sm">
+          <header class="flex items-center justify-between">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">1st T20I • Wanderers</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-soft-blue dark:text-dark-on-soft-blue bg-light-soft-blue dark:bg-dark-soft-blue px-gutter-sm py-gutter-xs rounded-full">19:30</span>
+          </header>
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">SA vs NZ</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Today</span>
+          </div>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Pitch favors seam early</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- Full-Width Win Probability Chart -->
+    <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline p-gutter-base flex flex-col gap-gutter-md">
+      <header class="flex items-center justify-between gap-gutter-sm">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Win Probability</h2>
+        <div class="flex items-center gap-gutter-xs">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-soft-success dark:text-dark-on-soft-success bg-light-soft-success dark:bg-dark-soft-success px-gutter-sm py-gutter-xs rounded-full tabular-nums">IND 74%</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-soft-orange dark:text-dark-on-soft-orange bg-light-soft-orange dark:bg-dark-soft-orange px-gutter-sm py-gutter-xs rounded-full tabular-nums">AUS 26%</span>
+        </div>
+      </header>
+
+      <svg viewBox="0 0 340 120" class="w-full h-auto" role="img" aria-label="Mobile win probability chart">
+        <line x1="0" y1="60" x2="340" y2="60" style="stroke: var(--chart-grid);" stroke-dasharray="4 4" stroke-width="1"></line>
+        <path d="M 8 72 L 60 60 L 112 66 L 164 48 L 216 54 L 268 38 L 320 22 L 320 105 L 8 105 Z" style="fill: var(--chart-area);" opacity="0.7"></path>
+        <path d="M 8 72 L 60 60 L 112 66 L 164 48 L 216 54 L 268 38 L 320 22" fill="none" style="stroke: var(--chart-primary);" stroke-width="2.5" stroke-linecap="round"></path>
+        <path d="M 8 48 L 60 60 L 112 54 L 164 72 L 216 66 L 268 82 L 320 98" fill="none" style="stroke: var(--chart-secondary);" stroke-width="2" stroke-dasharray="4 3" stroke-linecap="round"></path>
+        <circle cx="320" cy="22" r="4.5" style="fill: var(--chart-primary); stroke: var(--chart-dot-stroke);" stroke-width="1.5"></circle>
+        <text x="8" y="116" style="fill: var(--chart-label);" font-family="Red Hat Mono" font-size="10">OV 1</text>
+        <text x="148" y="116" style="fill: var(--chart-label);" font-family="Red Hat Mono" font-size="10">OV 10</text>
+        <text x="280" y="116" style="fill: var(--chart-label-accent);" font-family="Red Hat Mono" font-size="10" font-weight="600">18.2 OV</text>
+      </svg>
+    </article>
+
+    <!-- Compact Match Statistics 2x2 Grid -->
+    <section aria-label="Key match statistics" class="grid grid-cols-2 gap-gutter-md">
+      <div class="rounded-md bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline p-gutter-md flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Last 5 Overs</span>
+        <span data-design-text-token="headline-md" class="font-title text-headline-md text-light-on-surface dark:text-dark-on-surface tabular-nums">64 / 1</span>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-soft-success dark:text-dark-on-soft-success tabular-nums">RR 12.80</span>
+      </div>
+      <div class="rounded-md bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline p-gutter-md flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Partnership</span>
+        <span data-design-text-token="headline-md" class="font-title text-headline-md text-light-on-surface dark:text-dark-on-surface tabular-nums">52 (21)</span>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-soft-blue dark:text-dark-on-soft-blue tabular-nums">SR 247.6</span>
+      </div>
+    </section>
+
+    <!-- Compact Tournament Standings -->
+    <section aria-label="Tournament standings" class="rounded-lg bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline p-gutter-base flex flex-col gap-gutter-sm">
+      <div class="flex items-center justify-between">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Standings</h2>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-soft-blue dark:text-dark-on-soft-blue">Top 4</span>
+      </div>
+      <div class="divide-y divide-light-outline dark:divide-dark-outline tabular-nums">
+        <div class="py-gutter-sm flex items-center justify-between">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">1. India</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-soft-blue dark:text-dark-on-soft-blue">10 PTS (+1.42)</span>
+        </div>
+        <div class="py-gutter-sm flex items-center justify-between">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">2. Australia</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">8 PTS (+0.94)</span>
+        </div>
+        <div class="py-gutter-sm flex items-center justify-between">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface">3. England</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">8 PTS (+0.31)</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Floating Ask Krikbuzz AI Access -->
+  <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" aria-label="Open Ask Krikbuzz AI" class="fixed bottom-20 right-4 z-40 inline-flex items-center gap-gutter-xs px-gutter-base py-gutter-sm rounded-full bg-light-secondary dark:bg-dark-secondary text-light-on-secondary dark:text-dark-on-secondary font-label text-label-lg shadow-lg">
+    <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span>
+    <span data-design-text-token="label-lg">Ask AI</span>
+  </button>
+
+  <!-- Fixed Mobile Bottom Navigation -->
+  <nav aria-label="Mobile bottom navigation" class="fixed bottom-0 inset-x-0 z-30 bg-light-surface-secondary dark:bg-dark-surface-secondary border-t border-light-outline dark:border-dark-outline h-16 px-gutter-sm grid grid-cols-5 items-center">
+    <a href="../mobile-dashboard/MobileDashboard.html" class="flex flex-col items-center justify-center gap-gutter-xs text-light-on-soft-blue dark:text-dark-on-soft-blue">
+      <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+    </a>
+    <a href="../mobile-live-matches/MobileLiveMatches.html" class="flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+      <span class="material-symbols-outlined text-headline-md" aria-hidden="true">sports_cricket</span>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm">Matches</span>
+    </a>
+    <a href="../mobile-match-analytics/MobileMatchAnalytics.html" class="flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+      <span class="material-symbols-outlined text-headline-md" aria-hidden="true">monitoring</span>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm">Stats</span>
+    </a>
+    <a href="../mobile-fan-chat/MobileFanChat.html" class="flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+      <span class="material-symbols-outlined text-headline-md" aria-hidden="true">forum</span>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm">Chat</span>
+    </a>
+    <a href="../mobile-settings/MobileSettings.html" class="flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+      <span class="material-symbols-outlined text-headline-md" aria-hidden="true">settings</span>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm">Settings</span>
+    </a>
+  </nav>
+
+  <!-- Mobile Quick Theme Bottom Sheet -->
+  <div id="mobile-settings-sheet" hidden class="fixed inset-0 z-50 flex items-end bg-black/50 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="mobile-sheet-title">
+    <div class="w-full rounded-t-xl bg-light-surface-card dark:bg-dark-surface-card border-t border-light-outline dark:border-dark-outline p-gutter-lg flex flex-col gap-gutter-md">
+      <header class="flex items-center justify-between">
+        <h2 id="mobile-sheet-title" data-design-text-token="headline-md" class="font-title text-headline-md text-light-on-surface dark:text-dark-on-surface">Appearance</h2>
+        <button type="button" onclick="window.closeMobileSettings()" aria-label="Close appearance sheet" class="w-8 h-8 rounded flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </header>
+      <div class="grid grid-cols-3 gap-gutter-sm">
+        <button type="button" data-theme-option="light" onclick="window.setKrikbuzzTheme(&#39;light&#39;)" class="flex flex-col items-center gap-gutter-xs p-gutter-md rounded-lg border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">light_mode</span>
+          <span class="font-label text-label-sm">Light</span>
+        </button>
+        <button type="button" data-theme-option="dark" onclick="window.setKrikbuzzTheme(&#39;dark&#39;)" class="flex flex-col items-center gap-gutter-xs p-gutter-md rounded-lg border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">dark_mode</span>
+          <span class="font-label text-label-sm">Dark</span>
+        </button>
+        <button type="button" data-theme-option="system" onclick="window.setKrikbuzzTheme(&#39;system&#39;)" class="flex flex-col items-center gap-gutter-xs p-gutter-md rounded-lg border border-light-outline dark:border-dark-outline bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">contrast</span>
+          <span class="font-label text-label-sm">System</span>
+        </button>
+      </div>
+      <a href="../mobile-settings/MobileSettings.html" class="w-full py-gutter-sm rounded bg-light-primary dark:bg-dark-deep-blue text-light-on-primary dark:text-dark-on-deep-blue font-label text-label-lg text-center">Open Full Settings</a>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var STORAGE_KEY = 'krikbuzz-theme';
+      var mediaQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+      function applyTheme(pref) {
+        var isDark = pref === 'dark' || (pref === 'system' && mediaQuery && mediaQuery.matches);
+        document.documentElement.classList.toggle('dark', isDark);
+        document.documentElement.setAttribute('data-theme', pref);
+
+        var icon = document.getElementById('mobile-theme-icon');
+        if (icon) icon.textContent = isDark ? 'light_mode' : 'dark_mode';
+
+        var buttons = document.querySelectorAll('[data-theme-option]');
+        buttons.forEach(function (btn) {
+          var active = btn.getAttribute('data-theme-option') === pref;
+          btn.classList.toggle('ring-2', active);
+          btn.classList.toggle('ring-light-primary', active);
+          btn.classList.toggle('dark:ring-dark-primary', active);
+          btn.classList.toggle('bg-light-soft-blue', active);
+          btn.classList.toggle('dark:bg-dark-soft-blue', active);
+        });
+      }
+
+      window.setKrikbuzzTheme = function (pref) {
+        try { localStorage.setItem(STORAGE_KEY, pref); } catch (e) {}
+        applyTheme(pref);
+      };
+
+      window.toggleKrikbuzzTheme = function () {
+        var isDarkNow = document.documentElement.classList.contains('dark');
+        window.setKrikbuzzTheme(isDarkNow ? 'light' : 'dark');
+      };
+
+      window.openMobileSettings = function () {
+        var sheet = document.getElementById('mobile-settings-sheet');
+        if (sheet) sheet.hidden = false;
+      };
+
+      window.closeMobileSettings = function () {
+        var sheet = document.getElementById('mobile-settings-sheet');
+        if (sheet) sheet.hidden = true;
+      };
+
+      if (mediaQuery && mediaQuery.addEventListener) {
+        mediaQuery.addEventListener('change', function () {
+          var current = 'system';
+          try { current = localStorage.getItem(STORAGE_KEY) || 'system'; } catch (e) {}
+          if (current === 'system') applyTheme('system');
+        });
+      }
+
+      window.addEventListener('storage', function (e) {
+        if (e.key === STORAGE_KEY) applyTheme(e.newValue || 'system');
+      });
+
+      var initial = 'system';
+      try { initial = localStorage.getItem(STORAGE_KEY) || 'system'; } catch (e) {}
+      applyTheme(initial);
+    })();
+  </script>
+
+
+</body></html>

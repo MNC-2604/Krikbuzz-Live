@@ -1,0 +1,280 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Krikbuzz Live — Automation &amp; Sync</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-surface': '#F5F7FC',
+        'light-surface-secondary': '#FFFFFF',
+        'light-surface-card': '#FFFFFF',
+        'light-surface-elevated': '#F0F4FF',
+        'light-on-surface': '#172033',
+        'light-on-surface-variant': '#5A677D',
+        'light-outline': '#E5EAF3',
+        'light-primary': '#2447E8',
+        'light-on-primary': '#FFFFFF',
+        'light-deep-blue': '#111B3C',
+        'light-on-deep-blue': '#FFFFFF',
+        'light-soft-blue': '#EAF0FF',
+        'light-on-soft-blue': '#2447E8',
+        'light-secondary': '#FF7138',
+        'light-on-secondary': '#172033',
+        'light-soft-orange': '#FFF0E8',
+        'light-on-soft-orange': '#B83B0A',
+        'light-success': '#16A36A',
+        'light-on-success': '#282828',
+        'light-soft-success': '#E6F7F0',
+        'light-on-soft-success': '#0E7A4E',
+        'light-live': '#E11D48',
+        'light-on-live': '#FFFFFF',
+        'light-live-container': '#FFE4E6',
+        'light-on-live-container': '#BE123C',
+        'dark-surface': '#080B14',
+        'dark-surface-secondary': '#0E1422',
+        'dark-surface-card': '#151E30',
+        'dark-surface-elevated': '#1C2940',
+        'dark-on-surface': '#F8FAFC',
+        'dark-on-surface-variant': '#A7B1C2',
+        'dark-outline': '#26334A',
+        'dark-primary': '#4169FF',
+        'dark-on-primary': '#060606',
+        'dark-deep-blue': '#2447E8',
+        'dark-on-deep-blue': '#FFFFFF',
+        'dark-soft-blue': '#17254D',
+        'dark-on-soft-blue': '#93B0FF',
+        'dark-secondary': '#FF7138',
+        'dark-on-secondary': '#080B14',
+        'dark-soft-orange': '#331B12',
+        'dark-on-soft-orange': '#FF9A65',
+        'dark-success': '#20C997',
+        'dark-on-success': '#080B14',
+        'dark-soft-success': '#0D2B22',
+        'dark-on-soft-success': '#20C997',
+        'dark-live': '#FF4757',
+        'dark-on-live': '#080B14',
+        'dark-live-container': '#381219',
+        'dark-on-live-container': '#FF6B78',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-base': '16px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+        'page-margin-mobile': '16px',
+      },
+      fontFamily: {
+        'display': ['"Playfair"', 'sans-serif'],
+        'headline': ['"Playfair"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['34px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.15px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.35px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <script>
+    (function () {
+      var stored = 'system';
+      try { stored = localStorage.getItem('krikbuzz-theme') || 'system'; } catch (e) {}
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.classList.toggle('dark', stored === 'dark' || (stored === 'system' && prefersDark));
+      document.documentElement.setAttribute('data-theme', stored);
+    })();
+  </script>
+  <style>
+    :root { --logo-ball-stroke: #FFFFFF; }
+    html.dark { --logo-ball-stroke: #080B14; }
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body min-h-[884px] overflow-x-hidden transition-colors duration-state-change ease-state-change" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <header class="sticky top-0 z-30 bg-light-surface-secondary dark:bg-dark-surface-secondary border-b border-light-outline dark:border-dark-outline">
+    <div class="px-page-margin-mobile h-14 flex items-center justify-between gap-gutter-sm">
+      <a href="../mobile-dashboard/MobileDashboard.html" class="flex items-center gap-gutter-sm">
+        <svg width="28" height="28" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect width="36" height="36" rx="10" fill="#2447E8"></rect>
+          <path d="M12 10V26M18 9V26M24 10V26" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"></path>
+          <path d="M10.5 10.5H15.5M20.5 10.5H25.5" stroke="#FF7138" stroke-width="2.2" stroke-linecap="round"></path>
+          <circle cx="26" cy="24" r="4.5" fill="#FF7138" style="stroke: var(--logo-ball-stroke);" stroke-width="1.5"></circle>
+        </svg>
+        <span data-design-text-token="title-md" class="font-title text-title-md">Automation &amp; Sync</span>
+      </a>
+      <div class="flex items-center gap-gutter-xs">
+        <button type="button" onclick="window.toggleKrikbuzzTheme()" aria-label="Toggle theme" class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <span id="mobile-theme-icon" class="material-symbols-outlined text-headline-md" aria-hidden="true">dark_mode</span>
+        </button>
+        <button type="button" onclick="window.toggleMobileDrawer()" aria-label="Open navigation menu" class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="mobile-drawer" hidden class="fixed inset-0 z-50 bg-light-surface/95 dark:bg-dark-surface/95 p-page-margin-mobile overflow-y-auto flex flex-col gap-gutter-md">
+    <div class="flex items-center justify-between">
+      <span class="font-title text-headline-md">Krikbuzz Intelligence</span>
+      <button type="button" onclick="window.toggleMobileDrawer()" aria-label="Close menu" class="w-9 h-9 rounded bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline flex items-center justify-center">
+        <span class="material-symbols-outlined" aria-hidden="true">close</span>
+      </button>
+    </div>
+    <div class="flex flex-col gap-gutter-xs text-body-sm">
+      <span class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant mt-gutter-xs">Match Centre</span>
+      <a href="../mobile-dashboard/MobileDashboard.html" class="p-gutter-sm rounded bg-light-surface-card dark:bg-dark-surface-card">Dashboard</a>
+      <a href="../mobile-live-matches/MobileLiveMatches.html" class="p-gutter-sm rounded bg-light-surface-card dark:bg-dark-surface-card">Live Matches</a>
+      <a href="../mobile-match-analytics/MobileMatchAnalytics.html" class="p-gutter-sm rounded bg-light-surface-card dark:bg-dark-surface-card">Match Analytics</a>
+      <a href="../mobile-tournaments/MobileTournaments.html" class="p-gutter-sm rounded bg-light-surface-card dark:bg-dark-surface-card">Tournaments</a>
+      <span class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant mt-gutter-xs">Cricket Universe</span>
+      <a href="../mobile-countries/MobileCountries.html" class="p-gutter-sm rounded bg-light-surface-card dark:bg-dark-surface-card">Countries</a>
+      <a href="../mobile-player-universe/MobilePlayerUniverse.html" class="p-gutter-sm rounded bg-light-surface-card dark:bg-dark-surface-card">Players</a>
+      <a href="../mobile-player-comparison/MobilePlayerComparison.html" class="p-gutter-sm rounded bg-light-surface-card dark:bg-dark-surface-card">Player Comparison</a>
+      <a href="../mobile-cricket-records/MobileCricketRecords.html" class="p-gutter-sm rounded bg-light-surface-card dark:bg-dark-surface-card">Cricket Records</a>
+      <a href="../mobile-head-to-head/MobileHeadToHead.html" class="p-gutter-sm rounded bg-light-surface-card dark:bg-dark-surface-card">Head-to-Head Analytics</a>
+      <span class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant mt-gutter-xs">Community &amp; AI</span>
+      <a href="../mobile-predictions/MobilePredictions.html" class="p-gutter-sm rounded bg-light-surface-card dark:bg-dark-surface-card">Predictions</a>
+      <a href="../mobile-leaderboard/MobileLeaderboard.html" class="p-gutter-sm rounded bg-light-surface-card dark:bg-dark-surface-card">Leaderboard</a>
+      <a href="../mobile-fan-chat/MobileFanChat.html" class="p-gutter-sm rounded bg-light-surface-card dark:bg-dark-surface-card">Fan Chat</a>
+      <a href="../mobile-ai-player-intelligence/MobileAIPlayerIntelligence.html" class="p-gutter-sm rounded bg-light-surface-card dark:bg-dark-surface-card">AI Player Intelligence</a>
+      <a href="../mobile-automation-sync/MobileAutomationSync.html" class="p-gutter-sm rounded bg-light-soft-blue dark:bg-dark-soft-blue text-light-on-soft-blue dark:text-dark-on-soft-blue">Automation &amp; Data Sync</a>
+    </div>
+  </div>
+
+  <main class="px-page-margin-mobile py-gutter-base pb-28 flex flex-col gap-gutter-md max-w-full overflow-x-hidden">
+    <div class="rounded-lg bg-light-live-container dark:bg-dark-live-container p-gutter-base flex items-center justify-between">
+      <div>
+        <h1 class="font-title text-title-md text-light-on-live-container dark:text-dark-on-live-container">n8n Sync Disconnected</h1>
+        <p class="font-body text-label-sm text-light-on-surface dark:text-dark-on-surface">No webhook or live stats API is configured.</p>
+      </div>
+      <span class="material-symbols-outlined text-headline-md text-light-on-live-container dark:text-dark-on-live-container" aria-hidden="true">cloud_off</span>
+    </div>
+
+    <form onsubmit="window.testMobSync(event)" class="rounded-lg bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline p-gutter-base flex flex-col gap-gutter-sm">
+      <label for="m-n8n" class="font-label text-label-sm">n8n Webhook URL</label>
+      <input id="m-n8n" type="url" placeholder="https://n8n.example.com/webhook/sync" class="w-full h-10 px-gutter-sm rounded bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline text-body-sm">
+      <div id="m-sync-msg" hidden class="p-gutter-sm rounded bg-light-soft-orange dark:bg-dark-soft-orange text-light-on-soft-orange dark:text-dark-on-soft-orange text-label-sm"></div>
+      <button type="submit" class="h-10 rounded bg-light-primary dark:bg-dark-deep-blue text-light-on-primary dark:text-dark-on-deep-blue font-label text-label-md">Test Connection</button>
+    </form>
+
+    <section class="flex flex-col gap-gutter-xs">
+      <h2 class="font-title text-title-md">Pipelines</h2>
+      <div class="rounded-lg bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline p-gutter-sm flex justify-between items-center"><span class="text-body-sm font-title">Live Score Ingestion</span><span class="text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Not Connected</span></div>
+      <div class="rounded-lg bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline p-gutter-sm flex justify-between items-center"><span class="text-body-sm font-title">Player Career Sync</span><span class="text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Not Connected</span></div>
+      <div class="rounded-lg bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline p-gutter-sm flex justify-between items-center"><span class="text-body-sm font-title">Tournament Standings</span><span class="text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Not Connected</span></div>
+    </section>
+  </main>
+
+  <nav aria-label="Mobile bottom navigation" class="fixed bottom-0 inset-x-0 z-30 bg-light-surface-secondary dark:bg-dark-surface-secondary border-t border-light-outline dark:border-dark-outline h-16 px-gutter-sm grid grid-cols-5 items-center">
+    <a href="../mobile-dashboard/MobileDashboard.html" class="flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+      <span class="material-symbols-outlined text-headline-md" aria-hidden="true">home</span>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+    </a>
+    <a href="../mobile-live-matches/MobileLiveMatches.html" class="flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+      <span class="material-symbols-outlined text-headline-md" aria-hidden="true">sports_cricket</span>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm">Matches</span>
+    </a>
+    <a href="../mobile-player-universe/MobilePlayerUniverse.html" class="flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+      <span class="material-symbols-outlined text-headline-md" aria-hidden="true">groups</span>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm">Universe</span>
+    </a>
+    <a href="../mobile-tournaments/MobileTournaments.html" class="flex flex-col items-center justify-center gap-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+      <span class="material-symbols-outlined text-headline-md" aria-hidden="true">emoji_events</span>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm">Events</span>
+    </a>
+    <a href="../mobile-settings/MobileSettings.html" class="flex flex-col items-center justify-center gap-gutter-xs text-light-on-soft-blue dark:text-dark-on-soft-blue">
+      <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">settings</span>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm">Settings</span>
+    </a>
+  </nav>
+
+  <script>
+    (function () {
+      var STORAGE_KEY = 'krikbuzz-theme';
+      var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+      window.testMobSync = function (e) {
+        e.preventDefault();
+        var v = (document.getElementById('m-n8n').value || '').trim();
+        var msg = document.getElementById('m-sync-msg');
+        msg.hidden = false;
+        msg.textContent = v ? 'No backend attached in UI prototype — n8n remains Disconnected.' : 'Enter an n8n Webhook URL to validate.';
+      };
+      function apply(pref) {
+        var isDark = pref === 'dark' || (pref === 'system' && mq && mq.matches);
+        document.documentElement.classList.toggle('dark', isDark);
+        var icon = document.getElementById('mobile-theme-icon');
+        if (icon) icon.textContent = isDark ? 'light_mode' : 'dark_mode';
+      }
+      window.toggleKrikbuzzTheme = function () {
+        var next = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
+        try { localStorage.setItem(STORAGE_KEY, next); } catch (e) {}
+        apply(next);
+      };
+      window.toggleMobileDrawer = function () {
+        var d = document.getElementById('mobile-drawer');
+        if (d) d.hidden = !d.hidden;
+      };
+      if (mq && mq.addEventListener) mq.addEventListener('change', function () {
+        try { if ((localStorage.getItem(STORAGE_KEY) || 'system') === 'system') apply('system'); } catch (e) {}
+      });
+      window.addEventListener('storage', function (e) { if (e.key === STORAGE_KEY) apply(e.newValue || 'system'); });
+      try { apply(localStorage.getItem(STORAGE_KEY) || 'system'); } catch (e) { apply('system'); }
+    })();
+  </script>
+
+
+</body></html>

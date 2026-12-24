@@ -1,0 +1,361 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Krikbuzz Live — Ask Krikbuzz AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-surface': '#F5F7FC',
+        'light-surface-secondary': '#FFFFFF',
+        'light-surface-card': '#FFFFFF',
+        'light-surface-elevated': '#F0F4FF',
+        'light-on-surface': '#172033',
+        'light-on-surface-variant': '#5A677D',
+        'light-outline': '#E5EAF3',
+        'light-primary': '#2447E8',
+        'light-on-primary': '#FFFFFF',
+        'light-deep-blue': '#111B3C',
+        'light-on-deep-blue': '#FFFFFF',
+        'light-soft-blue': '#EAF0FF',
+        'light-on-soft-blue': '#2447E8',
+        'light-secondary': '#FF7138',
+        'light-on-secondary': '#172033',
+        'light-soft-orange': '#FFF0E8',
+        'light-on-soft-orange': '#B83B0A',
+        'light-success': '#16A36A',
+        'light-on-success': '#282828',
+        'light-soft-success': '#E6F7F0',
+        'light-on-soft-success': '#0E7A4E',
+        'light-live': '#E11D48',
+        'light-on-live': '#FFFFFF',
+        'light-live-container': '#FFE4E6',
+        'light-on-live-container': '#BE123C',
+        'dark-surface': '#080B14',
+        'dark-surface-secondary': '#0E1422',
+        'dark-surface-card': '#151E30',
+        'dark-surface-elevated': '#1C2940',
+        'dark-on-surface': '#F8FAFC',
+        'dark-on-surface-variant': '#A7B1C2',
+        'dark-outline': '#26334A',
+        'dark-primary': '#4169FF',
+        'dark-on-primary': '#060606',
+        'dark-deep-blue': '#2447E8',
+        'dark-on-deep-blue': '#FFFFFF',
+        'dark-soft-blue': '#17254D',
+        'dark-on-soft-blue': '#93B0FF',
+        'dark-secondary': '#FF7138',
+        'dark-on-secondary': '#080B14',
+        'dark-soft-orange': '#331B12',
+        'dark-on-soft-orange': '#FF9A65',
+        'dark-success': '#20C997',
+        'dark-on-success': '#080B14',
+        'dark-soft-success': '#0D2B22',
+        'dark-on-soft-success': '#20C997',
+        'dark-live': '#FF4757',
+        'dark-on-live': '#080B14',
+        'dark-live-container': '#381219',
+        'dark-on-live-container': '#FF6B78',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-base': '16px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+        'page-margin-mobile': '16px',
+      },
+      fontFamily: {
+        'display': ['"Playfair"', 'sans-serif'],
+        'headline': ['"Playfair"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['34px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.15px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.35px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <script>
+    (function () {
+      var stored = 'system';
+      try { stored = localStorage.getItem('krikbuzz-theme') || 'system'; } catch (e) {}
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.classList.toggle('dark', stored === 'dark' || (stored === 'system' && prefersDark));
+      document.documentElement.setAttribute('data-theme', stored);
+    })();
+  </script>
+  <style>
+    :root { --logo-ball-stroke: #FFFFFF; }
+    html.dark { --logo-ball-stroke: #080B14; }
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body min-h-[1024px] flex flex-col transition-colors duration-state-change ease-state-change" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Top Broadcast Navigation -->
+  <header class="sticky top-0 z-30 bg-light-surface-secondary dark:bg-dark-surface-secondary border-b border-light-outline dark:border-dark-outline">
+    <div class="max-w-[1440px] mx-auto px-page-margin h-[68px] flex items-center justify-between gap-gutter-lg">
+      <div class="flex items-center gap-gutter-xl">
+        <a href="../desktop-dashboard/DesktopDashboard.html" class="flex items-center gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary rounded">
+          <svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <rect width="36" height="36" rx="10" fill="#2447E8"></rect>
+            <path d="M12 10V26M18 9V26M24 10V26" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"></path>
+            <path d="M10.5 10.5H15.5M20.5 10.5H25.5" stroke="#FF7138" stroke-width="2.2" stroke-linecap="round"></path>
+            <circle cx="26" cy="24" r="4.5" fill="#FF7138" style="stroke: var(--logo-ball-stroke);" stroke-width="1.5"></circle>
+          </svg>
+          <div class="flex items-baseline gap-gutter-xs">
+            <span data-design-text-token="headline-md" class="font-title text-headline-md text-light-on-surface dark:text-dark-on-surface tracking-tight">Krikbuzz</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-light-on-soft-orange dark:text-dark-on-soft-orange bg-light-soft-orange dark:bg-dark-soft-orange px-gutter-sm py-gutter-xs rounded-full">Live</span>
+          </div>
+        </a>
+
+        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-xs">
+          <a href="../desktop-dashboard/DesktopDashboard.html" class="px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-elevated dark:hover:bg-dark-surface-card font-label text-label-lg transition-colors">
+            <span data-design-text-token="label-lg">Dashboard</span>
+          </a>
+          <a href="../desktop-live-matches/DesktopLiveMatches.html" class="px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-elevated dark:hover:bg-dark-surface-card font-label text-label-lg transition-colors">
+            <span data-design-text-token="label-lg">Live Matches</span>
+          </a>
+          <a href="../desktop-match-analytics/DesktopMatchAnalytics.html" class="px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-elevated dark:hover:bg-dark-surface-card font-label text-label-lg transition-colors">
+            <span data-design-text-token="label-lg">Match Analytics</span>
+          </a>
+          <a href="../desktop-player-performance/DesktopPlayerPerformance.html" class="px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-elevated dark:hover:bg-dark-surface-card font-label text-label-lg transition-colors">
+            <span data-design-text-token="label-lg">Players</span>
+          </a>
+          <a href="../desktop-predictions/DesktopPredictions.html" class="px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-elevated dark:hover:bg-dark-surface-card font-label text-label-lg transition-colors">
+            <span data-design-text-token="label-lg">Predictions</span>
+          </a>
+          <a href="../desktop-leaderboard/DesktopLeaderboard.html" class="px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-elevated dark:hover:bg-dark-surface-card font-label text-label-lg transition-colors">
+            <span data-design-text-token="label-lg">Leaderboard</span>
+          </a>
+          <a href="../desktop-fan-chat/DesktopFanChat.html" class="px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-elevated dark:hover:bg-dark-surface-card font-label text-label-lg transition-colors">
+            <span data-design-text-token="label-lg">Fan Chat</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" onclick="window.toggleKrikbuzzTheme()" aria-label="Toggle theme" class="inline-flex items-center justify-center w-10 h-10 rounded bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-soft-blue dark:hover:text-dark-on-soft-blue">
+          <span id="quick-theme-icon" class="material-symbols-outlined text-headline-md" aria-hidden="true">dark_mode</span>
+        </button>
+        <a href="../desktop-settings/DesktopSettings.html" aria-label="Settings" class="inline-flex items-center justify-center w-10 h-10 rounded bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">settings</span>
+        </a>
+        <a href="../desktop-ask-ai/DesktopAskAI.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm h-10 px-gutter-base rounded bg-light-secondary dark:bg-dark-secondary text-light-on-secondary dark:text-dark-on-secondary font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span>
+          <span data-design-text-token="label-lg">Ask Krikbuzz AI</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-[1440px] w-full mx-auto px-page-margin py-gutter-lg flex-1 grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+    <!-- Left Context Rail -->
+    <aside aria-label="Match context and prompts" class="lg:col-span-4 rounded-lg bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="w-9 h-9 rounded-lg bg-light-secondary dark:bg-dark-secondary text-light-on-secondary dark:text-dark-on-secondary flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span>
+          </span>
+          <div>
+            <h1 data-design-text-token="headline-md" class="font-title text-headline-md">Ask Krikbuzz AI</h1>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Live Match Intelligence</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Attached Live Match Context -->
+      <div class="rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline p-gutter-md tabular-nums">
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">ACTIVE CONTEXT</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-light-live-container dark:bg-dark-live-container text-light-on-live-container dark:text-dark-on-live-container">LIVE</span>
+        </div>
+        <p data-design-text-token="title-md" class="font-title text-title-md mt-gutter-xs">IND 194/4 (18.2) vs AUS 215/6</p>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-soft-orange dark:text-dark-on-soft-orange mt-gutter-xs">Need 22 off 10 • Win Prob 74%</p>
+      </div>
+
+      <!-- Suggested Prompts -->
+      <div class="flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase">Suggested Questions</span>
+        <button type="button" onclick="window.usePrompt(this.textContent)" class="text-left rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline p-gutter-md text-body-sm hover:border-light-primary dark:hover:border-dark-primary transition-colors">What is India&#39;s exact win probability if Kohli stays till over 20?</button>
+        <button type="button" onclick="window.usePrompt(this.textContent)" class="text-left rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline p-gutter-md text-body-sm hover:border-light-primary dark:hover:border-dark-primary transition-colors">Compare Starc vs Ellis death-over economy at Wankhede</button>
+        <button type="button" onclick="window.usePrompt(this.textContent)" class="text-left rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline p-gutter-md text-body-sm hover:border-light-primary dark:hover:border-dark-primary transition-colors">Who are the top 3 fantasy picks for tomorrow&#39;s SA vs IND T20I?</button>
+      </div>
+    </aside>
+
+    <!-- Right Conversational Thread -->
+    <section aria-label="AI conversation" class="lg:col-span-8 rounded-lg bg-light-surface-card dark:bg-dark-surface-card border border-light-outline dark:border-dark-outline flex flex-col min-h-[600px]">
+      <div id="ai-thread" class="flex-1 p-gutter-xl flex flex-col gap-gutter-lg overflow-y-auto max-h-[500px]">
+        <!-- User Question -->
+        <div class="flex justify-end">
+          <div class="max-w-[78%] rounded-xl bg-light-primary dark:bg-dark-deep-blue text-light-on-primary dark:text-dark-on-deep-blue px-gutter-lg py-gutter-md">
+            <p data-design-text-token="body-md" class="font-body text-body-md">Break down India&#39;s chase chances from 194/4 (18.2) and Kohli&#39;s matchup against Starc.</p>
+          </div>
+        </div>
+
+        <!-- AI Response with Embedded Match Stats Card -->
+        <div class="flex items-start gap-gutter-md">
+          <span class="w-9 h-9 rounded-lg bg-light-secondary dark:bg-dark-secondary text-light-on-secondary dark:text-dark-on-secondary flex items-center justify-center shrink-0 mt-gutter-xs">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span>
+          </span>
+          <div class="flex-1 flex flex-col gap-gutter-md">
+            <p data-design-text-token="body-md" class="font-body text-body-md leading-relaxed">India are strong favorites at <strong class="text-light-on-soft-success dark:text-dark-on-soft-success">74.2% win probability</strong>. With 22 required off 10 balls (RRR 13.20), Wankhede&#39;s heavy dew reduces yorker grip and favors pace-on hitting through extra cover.</p>
+
+            <!-- Embedded Telemetry Card -->
+            <div class="rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline p-gutter-md grid grid-cols-3 gap-gutter-sm tabular-nums">
+              <div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant block">Kohli vs Starc</span>
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-soft-blue dark:text-dark-on-soft-blue">SR 192.0</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant block">48 runs / 25 balls</span>
+              </div>
+              <div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant block">Required Rate</span>
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-soft-orange dark:text-dark-on-soft-orange">13.20</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant block">Last 3 ov: 14.33</span>
+              </div>
+              <div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant block">Projected Finish</span>
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-soft-success dark:text-dark-on-soft-success">19.4 ov</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant block">2 balls to spare</span>
+              </div>
+            </div>
+
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Key trigger: If India score 10+ off the remaining 4 balls of Over 19, win probability climbs above 89%.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Message Composer -->
+      <form onsubmit="window.askAI(event)" class="p-gutter-md border-t border-light-outline dark:border-dark-outline flex items-center gap-gutter-sm">
+        <button type="button" aria-label="Voice question" class="inline-flex items-center justify-center w-11 h-11 rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-soft-orange dark:hover:text-dark-on-soft-orange">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">mic</span>
+        </button>
+        <input id="ai-input" type="text" placeholder="Ask anything about live matches, stats, pitch, or fantasy..." aria-label="Ask Krikbuzz AI" class="flex-1 h-11 px-gutter-md rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary focus:border-light-primary dark:focus:border-dark-primary">
+        <button type="submit" class="inline-flex items-center justify-center gap-gutter-xs h-11 px-gutter-lg rounded-md bg-light-secondary dark:bg-dark-secondary text-light-on-secondary dark:text-dark-on-secondary font-label text-label-lg hover:opacity-90">
+          <span data-design-text-token="label-lg">Ask</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
+        </button>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var STORAGE_KEY = 'krikbuzz-theme';
+      var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+      function apply(pref) {
+        var isDark = pref === 'dark' || (pref === 'system' && mq && mq.matches);
+        document.documentElement.classList.toggle('dark', isDark);
+        var icon = document.getElementById('quick-theme-icon');
+        if (icon) icon.textContent = isDark ? 'light_mode' : 'dark_mode';
+      }
+      window.toggleKrikbuzzTheme = function () {
+        var next = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
+        try { localStorage.setItem(STORAGE_KEY, next); } catch (e) {}
+        apply(next);
+      };
+      window.usePrompt = function (txt) {
+        var input = document.getElementById('ai-input');
+        if (input) { input.value = txt.trim(); input.focus(); }
+      };
+      window.askAI = function (e) {
+        e.preventDefault();
+        var input = document.getElementById('ai-input');
+        var thread = document.getElementById('ai-thread');
+        if (!input || !thread) return;
+        if (!input.value.trim()) {
+          input.setAttribute('aria-invalid', 'true');
+          input.classList.add('border-light-live', 'dark:border-dark-live');
+          input.placeholder = 'Please enter a cricket question...';
+          input.focus();
+          return;
+        }
+        input.removeAttribute('aria-invalid');
+        input.classList.remove('border-light-live', 'dark:border-dark-live');
+        var q = document.createElement('div');
+        q.className = 'flex justify-end';
+        q.innerHTML = '<div class="max-w-[78%] rounded-xl bg-light-primary dark:bg-dark-deep-blue text-light-on-primary dark:text-dark-on-deep-blue px-gutter-lg py-gutter-md"><p class="font-body text-body-md"></p></div>';
+        q.querySelector('p').textContent = input.value.trim();
+        thread.appendChild(q);
+        input.value = '';
+        var loading = document.createElement('div');
+        loading.className = 'flex items-center gap-gutter-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-body-sm';
+        loading.textContent = 'Analyzing live match telemetry...';
+        thread.appendChild(loading);
+        thread.scrollTop = thread.scrollHeight;
+        setTimeout(function () {
+          loading.textContent = 'AI preview ready — connect the Krikbuzz Live AI backend endpoint for real-time ball-by-ball answers.';
+        }, 450);
+      };
+      var micBtn = document.querySelector('button[aria-label="Voice question"]');
+      if (micBtn) micBtn.addEventListener('click', function () {
+        var input = document.getElementById('ai-input');
+        micBtn.classList.toggle('text-light-secondary');
+        if (input) input.placeholder = 'Voice input ready (connect Web Speech / backend)...';
+      });
+      if (mq && mq.addEventListener) mq.addEventListener('change', function () {
+        try { if ((localStorage.getItem(STORAGE_KEY) || 'system') === 'system') apply('system'); } catch (e) {}
+      });
+      window.addEventListener('storage', function (e) { if (e.key === STORAGE_KEY) apply(e.newValue || 'system'); });
+      try { apply(localStorage.getItem(STORAGE_KEY) || 'system'); } catch (e) { apply('system'); }
+    })();
+  </script>
+
+
+</body></html>
