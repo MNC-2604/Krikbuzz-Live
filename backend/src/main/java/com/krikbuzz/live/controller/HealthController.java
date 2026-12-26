@@ -39,7 +39,7 @@ public class HealthController {
             }
         }
         return ResponseEntity.ok(Map.of(
-                "status", "UP",
+                "status", "ok",
                 "service", "krikbuzz-live-backend",
                 "profile", activeProfile,
                 "timestamp", Instant.now().toString(),

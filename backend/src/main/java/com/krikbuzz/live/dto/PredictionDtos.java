@@ -1,5 +1,6 @@
 package com.krikbuzz.live.dto;
 
+import com.fasterxml.jackson.annotation.JsonAlias;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -12,10 +13,12 @@ public final class PredictionDtos {
     private PredictionDtos() {}
 
     public record SubmitPredictionRequest(
+            @JsonAlias("innings")
             @NotNull(message = "Innings number is required")
             @Min(1)
             Integer inningsNumber,
 
+            @JsonAlias("over")
             @NotNull(message = "Over number is required")
             @Min(1)
             Integer overNumber,

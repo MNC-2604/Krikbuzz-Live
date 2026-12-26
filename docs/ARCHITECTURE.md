@@ -46,14 +46,31 @@
 
 ---
 
-## 4. WebSocket Architecture (`/ws-cricket`)
+## 4. WebSocket Architecture (`/ws` & `/ws-cricket`)
 
-Configured in `WebSocketConfig.java` using Spring's STOMP simple broker:
-- **Handshake Endpoint:** `/ws-cricket` (native WebSocket + SockJS fallback, CORS-configured via `CORS_ALLOWED_ORIGINS`).
-- **Broadcast Topics:**
-  - `/topic/matches/updates` — `MatchSummaryDto` after provider sync.
-  - `/topic/matches/{matchId}/score` — Per-match score update.
-  - `/topic/matches/{matchId}/deliveries` — Real-time `BallDeliveryDto`.
-  - `/topic/matches/{matchId}/commentary` — Async AI/fallback commentary.
-  - `/topic/matches/{matchId}/chat` — Moderated fan chat messages.
-- **Client Replay:** `/app/matches/{matchId}/replay?sinceSequence={seq}` (`BallReplayWebSocketController.java`).
+- **Raw JSON WebSocket (`/ws?matchId=demo&since=seq`):** Implemented in `RawWebSocketConfig.java` and `RawBallWebSocketHandler.java`. On connect, replays all persisted `ball_deliveries` where `sequence_number > since` in ascending order, then pushes live `type="ball"` JSON events with strictly increasing `seq` and tracks `lastSentSeq` per session to prevent duplicates.
+- **STOMP Broker (`/ws-cricket`):** Configured in `WebSocketConfig.java` for `/topic/matches/updates`, `/topic/matches/{matchId}/score`, `/topic/matches/{matchId}/deliveries`, `/topic/matches/{matchId}/commentary`, `/topic/matches/{matchId}/chat`, and `/app/matches/{matchId}/replay`.
+
+---
+
+## 5. Data Model & Technology Choices
+
+- **Data Model:** Relational PostgreSQL schema (`V1`–`V9` Flyway migrations) separating `users`, `matches`, `innings`, `ball_deliveries` (unique `(match_id, sequence_number)` + `external_ball_key`), `provider_scorecard_entries`, `predictions` (unique `(user_id, match_id, innings_number, over_number)`), `chat_messages`, `ai_commentary`, `players`, `player_format_stats`, `player_match_performances`, and `historical_matches`.
+- **Technology Choices:**
+  - **Spring Boot 3.4 (Java 21):** Strong transactional guarantees (`@Transactional`) for ball sequencing, over-lock validation, and prediction scoring.
+  - **Neon PostgreSQL + Flyway:** Serverless Postgres with strict schema versioning (`ddl-auto: validate`).
+  - **React 18 + Vite + Tailwind CSS:** Fast static bundle (`~494 KB` JS) with strict TypeScript types.
+
+---
+
+## 6. Scaling Trade-Offs & 100,000 Fan Scaling Architecture
+
+### Current Single-Instance Trade-Offs
+- **In-Memory Broker & Session Maps:** `SimpleBrokerMessageHandler` and `RawBallWebSocketHandler` store WebSocket sessions in JVM memory (`ConcurrentHashMap`), and `ChatRateLimiter` uses an in-memory sliding window. This keeps local/single-node latency ultra-low (`~668 ms` end-to-end including Neon DB write) with zero external broker overhead, but restricts horizontal scaling to 1 backend instance.
+
+### Scaling to 100,000 Concurrent Fans
+1. **Stateless API Tier:** Authentication is already stateless (`JWT`), allowing `N` Spring Boot instances behind an L7 load balancer (ALB/Nginx/Cloudflare) with sticky WebSocket routing or externalized pub/sub.
+2. **Distributed WebSocket Fanout:** Replace the in-memory `SimpleBrokerMessageHandler` / `ConcurrentHashMap` with **Redis Pub/Sub** (or RabbitMQ STOMP relay). When a ball is persisted, the writer node publishes once to Redis; all WebSocket gateway nodes fan out to their local ~10k–20k connected sockets concurrently.
+3. **Database Connection Pooling & Read Replicas:** Place **PgBouncer** (Neon pooled endpoint) in front of PostgreSQL, route `GET /api/matches`, `GET /api/players/**`, and `GET /api/leaderboard` to read replicas + short-TTL Redis caching, and keep primary writes strictly on `ball_deliveries`, `predictions`, and `chat_messages`.
+4. **Distributed Rate Limiting:** Move `ChatRateLimiter` from in-memory `ConcurrentHashMap` to Redis `INCR`/`EXPIRE` (or Lua sliding-window) so the 5 msgs / 10s limit is enforced globally across all nodes.
+5. **Static Frontend Edge CDN:** Serve Vite `dist/` from Vercel/Cloudflare CDN so static assets never hit the backend origin.

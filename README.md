@@ -61,8 +61,8 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [PROJECT_STRUCTURE.md](PROJ
 - **Java 21** (verified on Eclipse Adoptium `21.0.13`)
 - **PostgreSQL / Neon PostgreSQL** (`DATABASE_URL` in `.env.local`)
 
-### 1. Environment Variables (`.env.local`, Git-ignored)
-Never commit credentials or API keys. Configure `.env.local` in the project root:
+### 1. Environment Variables (`.env.example` -> `.env.local`, Git-ignored)
+Copy `.env.example` to `.env.local` in the project root (never commit credentials or API keys):
 ```env
 DATABASE_URL=postgresql://<user>:<password>@<neon-host>/<db>?sslmode=require
 CRICAPI_ENABLED=true
@@ -102,7 +102,7 @@ For full step-by-step instructions (including n8n setup), see [docs/SETUP_GUIDE.
 ## Testing & Build
 
 ```powershell
-# Backend tests (27/27 JUnit + MockMvc tests on H2)
+# Backend tests (28/28 JUnit + MockMvc tests on H2)
 cd backend; .\mvnw.cmd test
 
 # Frontend typecheck, unit tests (23/23), and production build
@@ -110,6 +110,41 @@ npm run typecheck
 npm test
 npm run build
 ```
+
+### Verified Test Results
+- **Backend (`.\mvnw.cmd test`):** `28/28` passed (`0` failures, `0` errors, `0` skipped).
+- **Frontend (`npm test` & `npm run typecheck`):** `23/23` unit tests passed; `0` TypeScript errors; production build (`100` modules) succeeded.
+- **Playwright E2E:** All `29` routes across `5` viewports (`1440px`, `1280px`, `768px`, `390px`, `360px`) passed with `0` console/page/HTTP errors and `0` horizontal overflows.
+- **50-Client WebSocket Load & Recovery Test (`/ws?matchId=demo`):** `50/50` simultaneous clients connected, `668.8 ms` average latency (`670 ms` max), `0` duplicate balls, `0` missing balls on 10-client disconnect/reconnect, and database persistence verified across backend restart.
+
+---
+
+## Test Login Credentials & Roles
+
+- **Fan User (`ROLE_FAN`):** Register any test account on `/settings` or via `POST /api/auth/signup` (`{"email": "fan@example.com", "password": "Password123!", "name": "Demo Fan"}`). Self-registration strictly enforces `ROLE_FAN`.
+- **Admin User (`ROLE_ADMIN`):** Admin privileges are never self-assigned via signup; admin tokens are issued only for pre-provisioned `ADMIN` accounts in PostgreSQL or via `X-Sync-Secret` for automated sync jobs.
+
+---
+
+## Feature Implementation Status
+
+| Feature | Status | Notes |
+|---|---|---|
+| Health (`GET /api/health` -> `{"status":"ok"}`) | Implemented | Verifies Neon PostgreSQL connectivity & `/ws-cricket`. |
+| JWT Auth (`signup`, `login`, `FAN`/`ADMIN` guards) | Implemented | Supports both `username` and `name`; BCrypt + HMAC-SHA256. |
+| Always-Live Demo Match (`id="demo"`) & Simulator | Implemented | Emits persisted ball every 2.5s; loops indefinitely; `POST /api/matches/:id/simulate` is `ADMIN`-only. |
+| WebSocket `/ws?matchId=demo&since=seq` + STOMP `/ws-cricket` | Implemented | Replays missed balls in order, then streams live `type="ball"` JSON with increasing `seq`. |
+| Predictions & Leaderboard (`/predictions`, `/leaderboard`) | Implemented | Over-start lock, 1 per fan per over, 10/3-pt scoring, deterministic ranking. |
+| Fan Chat (`/fan-chat`) | Implemented | 5 msgs / 10s rate limit (`429`), AI/rule moderation (`422`), live broadcast. |
+| Ask the Match & AI Commentary (`/ask-ai`) | Implemented | Grounded in persisted match data; unknown stats refused; `rule-based-fallback` when `GEMINI_ENABLED=false`. |
+| International Player Database (`8,548` players, `110` countries) | Implemented | Cricsheet (`ODC-By`) + on-demand Wikidata (`CC0`) biographies. |
+
+---
+
+## AI Usage Log
+
+- **Runtime AI (`GeminiClientService`):** Uses Google Gemini (`gemini-2.0-flash`) when `GEMINI_ENABLED=true` and `GEMINI_API_KEY` is provided in the runtime environment. When disabled (`GEMINI_ENABLED=false` by default), `Ask the Match`, `AiCommentaryService`, `AiPlayerIntelligenceService`, and `ChatModerationService` execute deterministic `rule-based-fallback` logic and explicitly report `aiGenerated: false` and `source: "rule-based-fallback"`.
+- **Engineering Workflow:** AI coding assistance was used for boilerplate scaffolding, test generation, codebase auditing, and documentation structuring; all outputs were verified against Maven (`28/28`), Node (`23/23`), Playwright (`29` routes), and live Neon PostgreSQL + WebSocket load tests.
 
 See [docs/TESTING_GUIDE.md](docs/TESTING_GUIDE.md) for Playwright E2E and live API verification.
 

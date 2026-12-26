@@ -23,7 +23,7 @@ class HealthControllerTest {
     void healthEndpointReturnsUpAndWebSocketContract() throws Exception {
         mockMvc.perform(get("/api/health"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.status").value("UP"))
+                .andExpect(jsonPath("$.status").value("ok"))
                 .andExpect(jsonPath("$.service").value("krikbuzz-live-backend"))
                 .andExpect(jsonPath("$.websocketEndpoint").value("/ws-cricket"))
                 .andExpect(jsonPath("$.databaseConfigured").value(true));

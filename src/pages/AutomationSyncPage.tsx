@@ -53,7 +53,7 @@ export const AutomationSyncPage: React.FC = () => {
     void testConnections(false);
   }, [testConnections]);
 
-  const backendUp = health?.status === 'UP';
+  const backendUp = health?.status === 'ok' || health?.status === 'UP';
   const providerState = provider?.state || (backendUp ? 'DEMO' : 'PROVIDER_UNAVAILABLE');
 
   return (

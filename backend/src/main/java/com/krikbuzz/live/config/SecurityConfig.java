@@ -37,7 +37,7 @@ public class SecurityConfig {
                                 res.sendError(HttpServletResponse.SC_UNAUTHORIZED, "Unauthorized"))
                 )
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/api/health", "/api/auth/**", "/ws-cricket/**", "/error").permitAll()
+                        .requestMatchers("/api/health", "/api/auth/**", "/ws-cricket/**", "/ws", "/ws/**", "/error").permitAll()
                         .requestMatchers(org.springframework.http.HttpMethod.GET, "/api/provider/status").permitAll()
                         .requestMatchers(org.springframework.http.HttpMethod.POST, "/api/provider/sync", "/api/players/import-cricsheet", "/api/players/*/ai-intelligence", "/api/historical/**").permitAll()
                         .requestMatchers(
@@ -48,6 +48,7 @@ public class SecurityConfig {
                                 "/api/matches/*/balls",
                                 "/api/matches/*/chat",
                                 "/api/matches/*/commentary",
+                                "/api/matches/*/leaderboard",
                                 "/api/players",
                                 "/api/players/*",
                                 "/api/countries",
@@ -57,7 +58,7 @@ public class SecurityConfig {
                                 "/api/historical/teams",
                                 "/api/leaderboard"
                         ).permitAll()
-                        .requestMatchers("/api/admin/**").hasRole("ADMIN")
+                        .requestMatchers("/api/admin/**", "/api/matches/*/simulate").hasRole("ADMIN")
                         .anyRequest().authenticated()
                 )
                 .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
