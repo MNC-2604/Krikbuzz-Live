@@ -59,11 +59,13 @@ public class PredictionService {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Innings is already completed");
         }
 
-        // Derive current over strictly from persisted legal deliveries (never trust client over)
+        // Derive current over from persisted legal deliveries (for "demo" loop resets, use current innings legalBalls)
         int persistedLegalBalls = (int) ballDeliveryRepository.findByMatchIdOrderBySequenceNumberAsc(matchId).stream()
                 .filter(d -> d.getInningsNumber() == req.inningsNumber() && d.isLegalDelivery())
                 .count();
-        int legalBalls = Math.max(persistedLegalBalls, innings.getLegalBalls());
+        int legalBalls = DemoMatchSimulatorService.DEMO_MATCH_ID.equals(matchId)
+                ? innings.getLegalBalls()
+                : Math.max(persistedLegalBalls, innings.getLegalBalls());
 
         int minimumAllowedOver = (legalBalls / 6) + (legalBalls % 6 == 0 ? 1 : 2);
         if (req.overNumber() < minimumAllowedOver) {
